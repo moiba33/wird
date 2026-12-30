@@ -58,7 +58,8 @@ h1{font:400 38px/1.3 Amiri,serif}
 .link{border:0;background:none;padding:10px 4px;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:14px}
 #past{background:var(--lemon);text-align:center;padding:2px 16px}
 
-.cols{display:grid;grid-template-columns:1fr .9fr 1.3fr;gap:20px;align-items:start;padding-bottom:110px}
+.cols{display:grid;grid-template-columns:1fr .9fr 1.3fr;gap:20px;align-items:start;padding-bottom:110px}   /* مكان الصدف أسفل الصفحة */
+.c-end{grid-column:1/-1}
 .col{display:grid;gap:20px}
 .panel{border-radius:16px;padding:16px;background:var(--ice)}
 .panel h2{font-size:19px;line-height:1.4;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -156,13 +157,39 @@ textarea:focus,input:focus{outline:0;border-color:var(--bar-edge)!important}
 .sheet a{position:absolute}
 .sheet+.btn{display:block;margin:12px auto 0}
 .tasks .erow{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 10px}
-#lecttitle{text-align:right}
+.vnote{min-height:120px}
+.vtitle{margin-top:4px}.vtitle:empty{display:none}
+.vtitle b{display:block;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.vtitle .name{text-align:right}
 .erow select{flex:none;width:58px;min-height:44px;border:1.5px solid var(--line);border-radius:3px;background:#fff;padding:0 6px}
 .erow span{flex:1;overflow-wrap:anywhere}.erow .icon{flex:none}
 .tasks label{overflow-wrap:anywhere}
 #tform{display:flex;gap:10px;margin-top:12px}#tform .name{flex:1}#tform .btn{flex:none}
 #tedit{width:100%;margin-top:12px}
-#points{position:fixed;z-index:5;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;min-height:60px;padding:6px 8px 6px 24px;border-radius:30px;border:2px solid var(--bar-edge);background:var(--bar);font-weight:600;white-space:nowrap}
+/* محفوظي من القرآن */
+.qcols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:start}
+.qwird{padding:14px}.qwird ul{margin:6px 0 0;padding-inline-start:20px}.qpages b{font-size:19px}.qempty+.btn{margin-top:12px}
+#q-days td{font-variant-numeric:tabular-nums}#q-days .now-row td{font-weight:600;background:var(--dune)}
+#q-newlist span,.qrow span{display:block;flex:1}#q-newlist small,.qrow small{display:block;font-size:14px;color:var(--muted)}
+#q-bulk{width:100%}#q-all{margin-top:12px}#q-all>summary{justify-content:center;font-size:16px;text-decoration:none;list-style:none}#q-all>summary::before{content:"▾";order:1;margin-inline-start:8px}#q-all[open]>summary::before{content:"▴"}#q-all>summary::-webkit-details-marker{display:none}.qbulk{padding:14px;margin-top:12px;display:grid;gap:12px}
+#q-find{margin:12px 0}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));align-items:start}
+.qlist>li{background:#fff;border:1px solid #9DBFC8;border-radius:3px;padding:8px 14px}
+.qlist>li.on{background:var(--sea-soft)}
+.qrow{display:flex;align-items:center;gap:8px}.qrow label{flex:1;display:flex;align-items:center;gap:12px;min-height:50px;cursor:pointer}.qrow .link{flex:none}
+.qrow b{font-weight:600}.qrow .qstate{color:var(--sea-ink)}
+.qrow input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:1.5px solid var(--line);border-radius:3px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.qrow input:checked,.qrow input:indeterminate{background:var(--sea) var(--img-water) center/90px;border-color:var(--deep);color:#fff}
+.qrow input:checked::before{content:"✓";font-weight:600;line-height:1}.qrow input:indeterminate::before{content:"";width:12px;height:3px;background:#fff}
+.qopen{border-top:1px solid var(--hair);margin-top:6px;padding:10px 0 6px}
+.qpart{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.qpart .icon{flex:none}
+.qfrom{display:flex;gap:10px}.qfrom label{flex:1;font-size:14px;color:var(--muted)}
+.qfrom input,.qfrom select{display:block;width:100%;min-height:46px;margin-top:4px;border:1.5px solid var(--line);border-radius:3px;background:#fff;padding:0 10px;font-size:16px;color:var(--ink)}
+.row .btn{flex:1}
+.qjuz{display:flex;align-items:baseline;gap:12px}.qjuz span{color:var(--muted);font-size:14px}.qjuz strong{margin-inline-start:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.qbar{height:10px;margin:6px 0;border:1px solid var(--line);border-radius:2px;background:var(--bg) var(--img-sand) 0 0/200px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--sea) var(--img-water) center/120px}
+#q-juz small{display:block;font-size:14px;color:var(--muted)}.note a{color:var(--sea-ink)}
+#points{justify-self:center;align-self:center;display:flex;align-items:center;gap:14px;min-height:60px;padding:6px 8px 6px 24px;border-radius:30px;border:2px solid var(--bar-edge);background:var(--bar);font-weight:600;white-space:nowrap}
 #points b{background:#fff;border-radius:22px;min-width:56px;padding:4px 12px;font-size:24px;line-height:1.5;text-align:center;font-variant-numeric:tabular-nums}
 
 .prog{display:grid;gap:20px;padding-bottom:40px}
@@ -184,6 +211,15 @@ textarea:focus,input:focus{outline:0;border-color:var(--bar-edge)!important}
 .xl{display:flex;gap:2px;font-size:13px;color:var(--muted);line-height:1.4;padding-top:6px}
 .xl span{flex:1;text-align:center;overflow:visible;white-space:nowrap}
 .xl .t{color:var(--ink);font-weight:600}
+.review{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.review h3{font-size:17px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;margin-bottom:10px}.review h3 small{font-size:15px;font-weight:600;color:var(--sea-ink)}
+.rdays{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.rdays li{position:relative;min-height:52px;padding:4px 0;border:1px solid #9DBFC8;border-radius:3px;background:#fff;font-size:13px;line-height:1.5;display:grid;align-content:center}
+.rdays b{font-weight:600;min-height:1.5em}.rdays span{font-variant-numeric:tabular-nums}
+.rdays .r-done{background:var(--sea) var(--img-water) center/120px;border-color:var(--deep);color:#fff;text-shadow:0 1px 2px rgba(3,38,46,.75)}
+.rdays .r-missed{background:var(--bg) var(--img-sand) 0 0/300px;border-color:#8F7446}
+.rdays .r-today{border:2px solid var(--bar-edge)}.rdays .r-next,.rdays .r-before{background:none;border-style:dashed;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .tip{position:absolute;z-index:3;top:2px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:4px 10px;border-radius:8px;white-space:nowrap;pointer-events:none}
 .note{font-size:14px;color:var(--muted);margin-top:8px}
 details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;text-decoration:underline;text-underline-offset:4px}
@@ -202,7 +238,7 @@ dialog h3{font-size:16px}
 #ulist .btn{width:100%;overflow-wrap:anywhere}
 .btn{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--seafoam);font-weight:600;padding:0 16px}
 #incoming{border:1.5px solid var(--line);max-height:120px;overflow:auto;field-sizing:fixed}
-#toast{position:fixed;z-index:9;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 18px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}
+#toast{position:fixed;z-index:9;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 18px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}
 #toast button{border:0;background:none;color:#fff;text-decoration:underline;min-height:32px;font-weight:600}
 
 @media(max-width:1199px){
@@ -211,11 +247,11 @@ dialog h3{font-size:16px}
 }
 @media(max-width:820px){
   .wrap{padding-inline:12px}
-  h1{font-size:32px} header .wrap{gap:8px 10px} .tabs button{padding:0 10px;font-size:15px} .daynav{order:3;width:100%;justify-content:center}
+  h1{font-size:32px} header .wrap{gap:8px 10px} .tabs{order:2;width:100%} .daynav{order:3;width:100%;justify-content:center}
   .daynav:not([hidden])~.gear{margin-inline-start:auto}
   .cols{display:flex;flex-direction:column;align-items:stretch;gap:14px}
   .col{display:contents}
-  .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}.o9{order:9}.o10{order:10}.o11{order:11}
+  .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o8{order:8}.o9{order:9}.o10{order:10}.o12{order:12}.o13{order:13}
 }
 /* الجدول يتحول إلى صفوف مكدسة حسب عرض البوكس نفسه، لا عرض الشاشة */
 #prayers{container-type:inline-size}
@@ -248,8 +284,8 @@ dialog h3{font-size:16px}
 body{background:var(--bg) var(--img-sand) 0 0/480px}
 header{position:relative;height:clamp(236px,27vw,392px);background:var(--img-hero) 50% 100%/cover no-repeat}
 header .wrap{position:relative;z-index:1}
-#view-day,#view-prog,#view-sum,#past{position:relative;z-index:2}
-#view-day,#view-prog,#view-sum{margin-top:clamp(-62px,-4vw,-26px)}
+#view-day,#view-prog,#view-sum,#view-quran,#past{position:relative;z-index:2}
+#view-day,#view-prog,#view-sum,#view-quran{margin-top:clamp(-62px,-4vw,-26px)}
 h1{font-size:58px;line-height:1.15;color:#fff;text-shadow:0 1px 2px rgba(6,40,50,.55)}
 .panel h2,.ph h2{font:700 25px/1.35 Amiri,serif}
 .panel h2 small{font:400 14px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif}
@@ -265,7 +301,6 @@ textarea.read:placeholder-shown{border:1px dashed var(--line)}
 /* الأزرار: رمل، وعند الإتمام تغطيها الموجة */
 .done,.btn,.tabs button,#points,.now,.icon,.daynav{background:linear-gradient(#fff8ea40,#fff8ea40),var(--bg) var(--img-sand) 0 0/300px;color:var(--ink);border:2px solid #fff;border-radius:4px;box-shadow:0 0 0 1px rgba(12,56,70,.34),0 2px 4px rgba(80,55,20,.3)}
 .done,.btn,.tabs button,#points{position:relative;overflow:hidden;isolation:isolate;transition:color .35s .12s}
-#points{position:fixed}
 .done::after,.btn::after,.tabs button::after,#points::after{content:"";position:absolute;z-index:-1;inset:-1px;background:var(--img-wave) left center/auto 101% no-repeat,linear-gradient(var(--deep),var(--deep)) right/calc(100% - 200px) 100% no-repeat;transform:translateX(102%);transition:transform .85s cubic-bezier(.22,.7,.25,1)}
 .done[aria-pressed=true],.tabs button[aria-selected=true],#points,.btn.sea{background-color:var(--bg);color:#fff;border-color:#fff}
 .done[aria-pressed=true]::after,.tabs button[aria-selected=true]::after,#points::after,.btn.sea::after{transform:none}
@@ -321,12 +356,12 @@ body>footer{position:relative;height:150px;margin-top:-96px}
   h1{font-size:44px}
   header .daynav{width:max-content;margin-inline:auto}
   .panel h2,.ph h2{font-size:24px}
-  .tabs{gap:6px}.tabs button{padding:0 9px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tabs button{padding:3px 2px;min-height:52px;font-size:15px;line-height:1.35}
   #past{margin-bottom:38px}
   .b1{width:74px;height:74px;right:6%;bottom:30px}.b2{width:62px;height:62px;left:7%;bottom:34px}.b3{width:54px;height:54px;left:46%;bottom:26px}
   .f1{width:112px;height:112px}.f2{width:78px;height:78px}
 }
-@media(max-width:383px){.tabs{gap:4px}.tabs button{padding:0 7px}}   /* حتى يبقى زر الإعدادات في السطر الأول على 360 */
+@media(max-width:383px){.tabs{gap:4px}.tabs button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>/*IMAGES*/:root{
@@ -351,6 +386,7 @@ body>footer{position:relative;height:150px;margin-top:-96px}
     <button role="tab" id="tab-day" aria-controls="view-day" aria-selected="true">اليوم</button>
     <button role="tab" id="tab-prog" aria-controls="view-prog" aria-selected="false">التقدم</button>
     <button role="tab" id="tab-sum" aria-controls="view-sum" aria-selected="false">فوائد الأسبوع</button>
+    <button role="tab" id="tab-quran" aria-controls="view-quran" aria-selected="false">محفوظي من القرآن</button>
   </div>
   <div class="daynav" id="daynav">
     <button class="icon" id="prev" aria-label="اليوم السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -367,14 +403,17 @@ body>footer{position:relative;height:150px;margin-top:-96px}
       <textarea class="read" id="dua" data-content="dua" aria-label="نص دعاء الأسبوع" placeholder="الصقي الدعاء هنا"></textarea>
       <div class="row"><button class="done" data-daily="duaDone">أتممت</button></div>
     </section>
-    <section class="panel o8"><h2>شرح الدعاء<i class="sh auger"></i></h2><div class="video" data-video="duaVideo"></div></section>
+    <section class="panel o8"><h2>شرح الدعاء<i class="sh auger"></i></h2><div class="video" data-video="duaVideo"></div>
+      <div class="vtitle" data-title="dua"></div>
+      <label class="sub" for="note-dua">فوائد من شرح الدعاء</label>
+      <textarea class="vnote" id="note-dua" data-note="dua" placeholder="اكتبي بحرية، والبوكس يكبر مع النص"></textarea>
+    </section>
     <section class="panel o6"><h2>حديث من الأربعين النووية<i class="sh snail"></i></h2>
       <textarea class="read" id="hadith" data-content="hadith" aria-label="نص الحديث" placeholder="الصقي الحديث هنا"></textarea>
       <div class="row"><button class="done" data-daily="hadithReviewed">مراجعة</button><button class="done" data-weekly="hadith">تسميع</button></div>
       <label class="sub" for="hadithact">شيء سأعمل به من هذا الحديث</label>
       <textarea class="box" id="hadithact" rows="2" placeholder="اكتبي عملًا واحدًا محددًا"></textarea>
     </section>
-    <section class="panel butter o7"><h2>أذكر 3 نعم اليوم<i class="sh star"></i></h2><ol class="box lines" id="blessings"></ol></section>
   </div>
 
   <div class="col c-mid">
@@ -391,11 +430,10 @@ body>footer{position:relative;height:150px;margin-top:-96px}
       <div class="box counters" id="dhikrcounter"></div>
     </section>
     <section class="panel o9"><h2>محاضرة الأسبوع<i class="sh auger"></i></h2><div class="video" data-video="lectureVideo"></div>
-      <label class="sub" for="lecttitle">اسم المحاضرة</label>
-      <input class="name" id="lecttitle" type="text" dir="auto" maxlength="150" autocomplete="off" placeholder="يُكتب تلقائيًا من يوتيوب، ويمكنك تعديله">
+      <div class="vtitle" data-title="lecture"></div>
+      <label class="sub" for="note-lecture">فوائد من المحاضرة</label>
+      <textarea class="vnote" id="note-lecture" data-note="lecture" placeholder="اكتبي بحرية، والبوكس يكبر مع النص"></textarea>
       <div class="row"><button class="done" data-weekly="lecture">تم</button></div>
-      <h3 class="sub">3 معلومات من المحاضرة سأطبقها</h3>
-      <ol class="box lines" id="points3"></ol>
     </section>
   </div>
 
@@ -413,9 +451,16 @@ body>footer{position:relative;height:150px;margin-top:-96px}
       <label><input type="checkbox" id="excused"> يوم بدون صلاة (عذر)</label></div>
     </section>
     <section class="panel o10"><h2>أسماء الله الحسنى: اسم الأسبوع<i class="sh snail"></i></h2><div class="video" data-video="nameVideo"></div>
+      <div class="vtitle" data-title="name"></div>
+      <label class="sub" for="note-name">ملخص أسماء الله الحسنى</label>
+      <textarea class="vnote" id="note-name" data-note="name" placeholder="اكتبي بحرية، والبوكس يكبر مع النص"></textarea>
       <button class="dot" data-weekly="name"><i></i>تم</button>
     </section>
-    <section class="panel butter o11"><h2>3 جمل عن اسم الأسبوع<i class="sh scallop"></i></h2><ol class="box lines" id="sentences"></ol></section>
+  </div>
+
+  <div class="col c-end">
+    <section class="panel butter o12"><h2>أذكر 3 نعم اليوم<i class="sh star"></i></h2><ol class="box lines" id="blessings"></ol></section>
+    <button id="points" class="o13"><b id="pts">0</b><span>توتال نقاط اليوم</span></button>
   </div>
 </main>
 
@@ -433,9 +478,37 @@ body>footer{position:relative;height:150px;margin-top:-96px}
   </section>
 </main>
 
+<main id="view-quran" class="wrap prog" role="tabpanel" aria-labelledby="tab-quran" hidden>
+  <section class="panel"><h2>محفوظي من القرآن<i class="sh cream"></i></h2><div class="stats" id="q-stats"></div></section>
+  <div class="qcols">
+    <section class="panel lav"><h2>ورد المراجعة <small id="q-date"></small></h2>
+      <div class="box qwird" id="q-part"></div>
+      <div class="row"><button class="done" id="q-done">سردته</button></div>
+      <p class="note" id="q-point">نقطة واحدة، وهي نفسها علامة «ورد مراجعة القرآن الكريم» في الأوراد.</p>
+      <details id="q-week"><summary>قسمة هذا الأسبوع</summary><table><thead><tr><th>اليوم</th><th>الصفحات</th><th>العدد</th><th>الحالة</th></tr></thead><tbody id="q-days"></tbody></table></details>
+    </section>
+    <section class="panel pink" id="q-new"><h2>مراجعة الحفظ الجديد <small id="q-newcount"></small></h2>
+      <ul class="box tasks" id="q-newlist"></ul>
+      <p class="note">كل حفظ جديد يظهر هنا يوميًا 21 يومًا من تاريخ إضافته، وهو أيضًا في ورد المراجعة. هذه العلامة بدون نقطة.</p>
+    </section>
+  </div>
+  <section class="panel" id="q-suras"><h2>السور <small id="q-count"></small></h2>
+    <button class="btn" id="q-bulk" aria-expanded="false"></button>
+    <div class="box qbulk" id="q-bulkbox" hidden>
+      <p>كل سورة تعلّمين عليها الآن تُسجَّل <b>حفظًا قديمًا</b> مباشرة. أو أضيفي سورًا متتالية:</p>
+      <div class="qfrom"><label>من سورة <select id="q-a"></select></label><label>إلى سورة <select id="q-b"></select></label></div>
+      <button class="btn" id="q-addall">إضافة هذه السور</button>
+    </div>
+    <details id="q-all"><summary class="btn">قائمة السور (114)</summary>
+    <input class="name" id="q-find" type="search" autocomplete="off" aria-label="البحث عن سورة" placeholder="ابحثي باسم السورة أو رقمها">
+    <ul class="qlist" id="q-list"></ul><p class="note" id="q-none" hidden>لا توجد سورة بهذا الاسم.</p></details>
+  </section>
+  <section class="panel peach"><h2>الأجزاء الثلاثون</h2><ul class="qlist" id="q-juz"></ul>
+    <p class="note">أرقام الصفحات حسب مصحف المدينة (604 صفحات). بعض الأجزاء يبدأ في نصف الصفحة، فتظهر الصفحة في الجزأين. البيانات من <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil.net</a>، رخصة CC BY 3.0.</p></section>
+</main>
+
 <footer><i class="sh beach star f1"></i><i class="sh beach cowrie f2"></i></footer>
 
-<button id="points"><b id="pts">0</b><span>توتال نقاط اليوم</span></button>
 <div id="toast" role="status" hidden></div>
 
 <dialog id="welcome" aria-labelledby="wel-h">
@@ -561,14 +634,22 @@ function weekKeys(k, startDow) {
   const back = (keyDate(k).getDay() - startDow + 7) % 7, first = addDays(k, -back);
   return Array.from({ length: 7 }, (_, i) => addDays(first, i));
 }
+/* ما يُكتب عن كل فيديو: [البوكس, عنوان الفيديو, الرابط, الخانات الثلاث القديمة]. القديم يُنقل مرة واحدة ولا يُمسح */
+const VIDEO_NOTES = { name: ['nameNote', 'nameTitle', 'nameVideo', 'nameSentences'], lecture: ['lectureNote', 'lectureTitle', 'lectureVideo', 'lecturePoints'], dua: ['duaNote', 'duaTitle', 'duaVideo'] };
+const noteText = v => [v].flat().map(x => String(x || '').trim()).filter(Boolean).join('\n');
+function moveNotes(content) {
+  const c = { ...content };
+  for (const [note, , , old] of Object.values(VIDEO_NOTES)) if (typeof c[note] !== 'string') c[note] = noteText(c[old]);
+  return c;
+}
 // كل ما كُتب في الأسبوع: النعم يومًا بيوم، ثم آخر نسخة من كل ما كُتب عن الاسم والمحاضرة والحديث
 function weekNotes(keys, days) {
   const clean = v => [v].flat().map(x => String(x || '').trim()).filter(Boolean), latest = {};
   for (const k of keys) for (const [id, n] of Object.entries(days[k]?.notes || {})) if (!latest[id] || n.t >= latest[id].t) latest[id] = n;
   const pick = kind => Object.entries(latest).filter(([id]) => id.startsWith(kind + ':')).sort((a, b) => a[0].split(':')[1] - b[0].split(':')[1]).map(x => x[1]);
-  const text = kind => pick(kind).flatMap(n => clean(n.v));
-  const lecture = pick('lecture').map(n => { const id = youtubeId(String(n.url || '')); return { title: String(n.title || '').trim(), url: id ? 'https://youtu.be/' + id : '', items: clean(n.v) }; }).filter(l => l.title || l.url || l.items.length);
-  return { blessings: keys.map(k => ({ key: k, items: clean(days[k]?.blessings) })).filter(d => d.items.length), name: text('name'), lecture, hadith: text('hadith') };
+  const video = kind => pick(kind).map(n => { const id = youtubeId(String(n.url || '')); return { title: String(n.title || '').trim(), url: id ? 'https://youtu.be/' + id : '', text: noteText(n.v) }; });
+  return { blessings: keys.map(k => ({ key: k, items: clean(days[k]?.blessings) })).filter(d => d.items.length), name: video('name').filter(n => n.text), dua: video('dua').filter(n => n.text),
+    lecture: video('lecture').filter(n => n.title || n.url || n.text), hadith: pick('hadith').map(n => noteText(n.v)).filter(Boolean) };
 }
 // ملف PDF: كل ورقة A4 صورة JPEG، وفوقها روابط المحاضرات تعمل بالضغط. pages = [{ jpeg, links: [{ x, y, w, h, url }] }]
 function pdfFromPages(pages, w, h) {
@@ -596,6 +677,13 @@ function periodStats(keys, days, today) {
   const fin = first ? keys.filter(k => k >= first && k < today && !days[k]?.excused) : [];
   return { total, finished: fin.length, avg: fin.length ? fin.reduce((s, k) => s + dayPoints(days[k]), 0) / fin.length : null };
 }
+/* مراجعة القرآن: done راجعته، missed يوم انتهى بدون مراجعة، excused عذر (محايد)، today لم ينتهِ بعد، next لم يأتِ، before قبل أول استخدام */
+function reviewDays(keys, days, today) {
+  const first = Object.keys(days).sort()[0];
+  const list = keys.map(k => ({ k, st: days[k]?.tasks?.murajaa ? 'done' : days[k]?.excused ? 'excused' : k > today ? 'next' : k === today ? 'today' : !first || k < first ? 'before' : 'missed' }));
+  const n = st => list.filter(d => d.st === st).length;
+  return { list, done: n('done'), missed: n('missed'), excused: n('excused') };
+}
 // هل النص الجديد حديث مختلف أم مجرد تصحيح؟
 function isNewText(a, b) {
   const w = s => new Set(s.replace(/[\u064B-\u0652\u0670]/g, '').split(/\s+/).filter(Boolean));
@@ -604,7 +692,7 @@ function isNewText(a, b) {
   let c = 0; for (const t of x) if (y.has(t)) c++;
   return c / Math.max(x.size, y.size) < .6;
 }
-const SHARED = ['dua', 'duaVideo', 'hadith', 'lectureVideo', 'lectureTitle', 'nameVideo'];
+const SHARED = ['dua', 'duaVideo', 'duaTitle', 'hadith', 'lectureVideo', 'lectureTitle', 'nameVideo', 'nameTitle'];
 function packContent(content, dhikr) {
   const o = { dhikr: dhikr || '' }; for (const k of SHARED) o[k] = content[k] || '';
   const bytes = new TextEncoder().encode(JSON.stringify(o));
@@ -619,6 +707,84 @@ function unpackContent(text) {
     return out;
   } catch { return null; }
 }
+/* ----- القرآن: مصحف المدينة، 604 صفحات. المصدر: Tanzil.net Quran Metadata 1.0 (رخصة CC BY 3.0)، تُصنع بـ tools/quran-data.mjs. لا تعدّلي الأسطر الثلاثة ----- */
+const SURAS = 'الفاتحة 7|البقرة 286|آل عمران 200|النساء 176|المائدة 120|الأنعام 165|الأعراف 206|الأنفال 75|التوبة 129|يونس 109|هود 123|يوسف 111|الرعد 43|إبراهيم 52|الحجر 99|النحل 128|الإسراء 111|الكهف 110|مريم 98|طه 135|الأنبياء 112|الحج 78|المؤمنون 118|النور 64|الفرقان 77|الشعراء 227|النمل 93|القصص 88|العنكبوت 69|الروم 60|لقمان 34|السجدة 30|الأحزاب 73|سبأ 54|فاطر 45|يس 83|الصافات 182|ص 88|الزمر 75|غافر 85|فصلت 54|الشورى 53|الزخرف 89|الدخان 59|الجاثية 37|الأحقاف 35|محمد 38|الفتح 29|الحجرات 18|ق 45|الذاريات 60|الطور 49|النجم 62|القمر 55|الرحمن 78|الواقعة 96|الحديد 29|المجادلة 22|الحشر 24|الممتحنة 13|الصف 14|الجمعة 11|المنافقون 11|التغابن 18|الطلاق 12|التحريم 12|الملك 30|القلم 52|الحاقة 52|المعارج 44|نوح 28|الجن 28|المزمل 20|المدثر 56|القيامة 40|الإنسان 31|المرسلات 50|النبأ 40|النازعات 46|عبس 42|التكوير 29|الانفطار 19|المطففين 36|الانشقاق 25|البروج 22|الطارق 17|الأعلى 19|الغاشية 26|الفجر 30|البلد 20|الشمس 15|الليل 21|الضحى 11|الشرح 8|التين 8|العلق 19|القدر 5|البينة 8|الزلزلة 8|العاديات 11|القارعة 11|التكاثر 8|العصر 3|الهمزة 9|الفيل 5|قريش 4|الماعون 7|الكوثر 3|الكافرون 6|النصر 3|المسد 5|الإخلاص 4|الفلق 5|الناس 6'
+const PAGE_AYAS = '7 5 11 8 5 8 11 9 4 8 7 7 5 5 8 4 7 7 7 8 7 4 8 10 6 7 5 5 4 6 6 8 5 4 5 6 3 4 8 3 4 4 3 5 5 5 7 1 4 9 6 7 7 8 8 7 9 9 7 6 8 9 8 7 6 11 8 8 5 4 8 8 7 6 8 6 6 5 3 5 4 3 7 4 7 7 8 6 9 5 7 5 3 7 4 8 8 6 7 6 7 7 8 8 5 3 3 4 4 4 6 8 5 5 4 5 7 7 6 6 6 7 6 8 5 5 7 8 10 9 8 9 8 7 9 5 8 9 4 7 9 8 6 7 6 5 4 5 6 8 11 11 8 7 6 8 6 10 6 8 6 8 9 16 10 7 6 6 6 4 4 7 8 9 8 11 8 8 9 8 7 5 7 9 8 6 6 7 7 6 5 5 4 7 7 7 7 4 7 7 7 6 7 5 6 5 7 6 8 6 5 8 9 11 8 9 8 10 9 9 8 7 7 9 9 8 8 9 9 10 7 9 11 9 10 10 8 8 7 6 9 11 6 9 8 9 8 8 5 8 5 10 6 8 6 5 8 6 9 9 10 15 16 20 19 20 15 8 12 8 8 12 10 8 7 8 6 9 8 8 10 7 10 10 11 11 9 8 9 11 10 8 11 11 5 7 7 11 8 8 13 9 14 13 11 14 13 13 13 12 19 15 25 14 13 12 11 11 15 12 10 10 14 11 9 13 15 9 9 11 11 5 10 8 7 8 8 9 9 8 6 17 10 15 17 15 15 15 14 10 10 7 4 5 7 10 5 3 5 9 9 12 11 12 12 10 19 20 21 23 28 25 23 24 23 21 13 9 13 9 11 8 13 12 10 8 8 7 7 8 7 9 11 7 7 10 8 9 7 8 7 7 11 11 10 9 8 9 9 10 11 8 9 6 11 9 10 6 9 7 8 5 8 7 4 8 11 7 7 8 9 8 9 9 8 7 12 8 6 13 15 13 14 16 13 24 27 25 26 24 27 29 16 10 16 19 22 10 5 11 10 9 7 9 11 7 8 9 9 8 7 9 9 8 11 8 11 9 9 9 8 8 10 5 7 9 13 7 12 12 11 14 13 13 16 18 21 20 13 9 10 10 9 6 8 7 11 8 10 9 9 6 8 5 5 7 7 15 20 16 24 21 23 17 18 26 18 24 21 22 22 24 27 27 34 26 23 8 7 6 5 6 5 10 4 6 7 8 5 6 7 9 8 7 7 9 9 5 7 7 5 12 14 19 27 18 26 28 29 15 18 13 15 19 18 30 28 26 20 25 31 30 25 31 42 29 25 28 27 22 32 30 23 27 29 26 27 12 18 21 17 14 14 15'
+const JUZ_FIRST = '0 148 259 385 516 640 750 899 1041 1200 1327 1478 1648 1802 2029 2214 2483 2673 2875 3214 3385 3563 3732 4089 4264 4510 4705 5104 5241 5672'
+/* كل آية لها رقم من 0 إلى 6235، والمدى [أول، آخر] */
+const AYAS = 6236, HIFZ_DAYS = 21;
+const SURA = SURAS.split('|').map(x => { const i = x.lastIndexOf(' '); return { name: x.slice(0, i), ayas: +x.slice(i + 1) }; }); SURA.reduce((n, s) => { s.start = n; return n + s.ayas; }, 0);
+const PAGE_START = PAGE_AYAS.split(' ').reduce((a, n) => [...a, a.at(-1) + +n], [0]), JUZ_START = [...JUZ_FIRST.split(' ').map(Number), AYAS];
+const placeOf = (starts, a) => { let lo = 0, hi = starts.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; starts[m] <= a ? lo = m : hi = m; } return lo; };
+const pageOf = a => placeOf(PAGE_START, a) + 1, SURA_START = [...SURA.map(s => s.start), AYAS], suraOf = a => placeOf(SURA_START, a) + 1;
+const okRanges = r => (Array.isArray(r) ? r : []).filter(x => Array.isArray(x) && Number.isInteger(x[0]) && Number.isInteger(x[1]) && x[0] >= 0 && x[0] <= x[1] && x[1] < AYAS);
+function joinRanges(r) { const out = []; for (const [a, b] of okRanges(r).sort((x, y) => x[0] - y[0])) { const l = out.at(-1); if (l && a <= l[1] + 1) l[1] = Math.max(l[1], b); else out.push([a, b]); } return out; }
+function minus(a, b) {   // ما في a وليس في b
+  let out = joinRanges(a);
+  for (const [x, y] of joinRanges(b)) out = out.flatMap(([p, q]) => y < p || x > q ? [[p, q]] : [...(p < x ? [[p, x - 1]] : []), ...(q > y ? [[y + 1, q]] : [])]);
+  return out;
+}
+const within = (r, lo, hi) => joinRanges(r).filter(([a, b]) => b >= lo && a <= hi).map(([a, b]) => [Math.max(a, lo), Math.min(b, hi)]);
+const countAyas = r => r.reduce((n, [a, b]) => n + b - a + 1, 0);
+const byPage = r => { const out = []; for (const [a, b] of joinRanges(r)) for (let p = pageOf(a); p <= pageOf(b); p++) { const x = within([[a, b]], PAGE_START[p - 1], PAGE_START[p] - 1); if (out.at(-1)?.p === p) out.at(-1).r.push(...x); else out.push({ p, r: x }); } return out; };
+/* المحفوظ: parts = [{ id, s: السورة, from, to, kind: 'old' أو 'new', added: يوم الإضافة }] */
+const partRange = p => [SURA[p.s - 1].start + p.from - 1, SURA[p.s - 1].start + p.to - 1], memorized = parts => joinRanges(parts.map(partRange));
+const isDay = k => /^\d{4}-\d\d-\d\d$/.test(k || ''), dayDiff = (a, b) => Math.round((keyDate(b) - keyDate(a)) / 864e5);
+const cleanParts = x => (Array.isArray(x) ? x : []).filter(p => SURA[p?.s - 1] && Number.isInteger(p.from) && Number.isInteger(p.to) && p.from >= 1 && p.from <= p.to && p.to <= SURA[p.s - 1].ayas)
+  .map(p => ({ id: String(p.id), s: p.s, from: p.from, to: p.to, kind: p.kind === 'new' && isDay(p.added) ? 'new' : 'old', added: isDay(p.added) ? p.added : null }));
+function cleanQuran(q) {
+  const parts = cleanParts(q?.parts), p = q?.plan, plan = p && isDay(p.start) && p.days && typeof p.days === 'object' ? { start: p.start, all: joinRanges(p.all), days: Object.fromEntries(Object.entries(p.days).filter(([k]) => isDay(k)).map(([k, r]) => [k, joinRanges(r)])) } : null;
+  return { parts, since: parts.length && isDay(q?.since) ? q.since : null, plan };
+}
+// الآيات المحفوظة من قبل لا تُضاف مرتين. القديم المتجاور يُدمج، والجديد يبقى وحده لأن له 21 يومًا
+function addPart(parts, { id, s, from, to, kind, added }) {
+  const base = SURA[s - 1].start; let out = [...parts];
+  minus([partRange({ s, from, to })], memorized(parts)).forEach(([a, b], i) => {
+    const p = { id: i ? `${id}-${i}` : String(id), s, from: a - base + 1, to: b - base + 1, kind, added };
+    if (kind === 'old') for (const o of out.filter(o => o.s === s && o.kind === 'old' && (o.to === p.from - 1 || o.from === p.to + 1))) { p.from = Math.min(p.from, o.from); p.to = Math.max(p.to, o.to); out = out.filter(x => x !== o); }
+    out.push(p);
+  });
+  return out.sort((x, y) => x.s - y.s || x.from - y.from);
+}
+const hifzDay = (p, today) => p.kind === 'new' ? Math.max(1, dayDiff(p.added, today) + 1) : 0, isFreshHifz = (p, today) => { const n = hifzDay(p, today); return n > 0 && n <= HIFZ_DAYS; };
+const mergeQuran = (a, b) => { const x = cleanQuran(a), y = cleanQuran(b); return x.parts.length ? { ...x, parts: y.parts.reduce(addPart, x.parts) } : y; };
+// صفحات متتالية على الأيام بالتساوي: الفرق بين يوم ويوم صفحة واحدة على الأكثر. وإذا كانت أقل من الأيام تُكرر من أول المحفوظ
+function splitPages(rest, all, n) {
+  const units = byPage(rest), full = byPage(all), out = []; for (let i = 0; units.length < n && full.length; i++) units.push(full[i % full.length]);
+  for (let i = 0, at = 0; i < n; i++) { const size = Math.floor(units.length / n) + (i < units.length % n ? 1 : 0); out.push(joinRanges(units.slice(at, at += size).flatMap(u => u.r))); }
+  return out;
+}
+const recited = (days, k) => days[k]?.tasks?.murajaa ? joinRanges(days[k].murajaaPart) : [];   // ما سُرد في ذلك اليوم لا تغيّره أي قسمة
+/* قسمة الأسبوع تُحسب مرة وتثبت. إذا تغيّر المحفوظ: ما سُرد يبقى، والباقي على الأيام الباقية.
+   في أسبوع البداية: تعليم الحفظ القديم يقسم على الأيام السبعة كلها، حتى لا تتكدس صفحات الأسبوع على ما بقي منه */
+function weekPlan({ parts, plan, since }, keys, today, days) {
+  const all = memorized(parts), prev = plan?.start === keys[0] && plan.all.length ? plan : null, done = keys.map(k => recited(days, k)), open = keys.filter((k, i) => !done[i].length);
+  if (!all.length) return null;
+  if (prev && JSON.stringify(prev.all) === JSON.stringify(all)) return plan;
+  const addedOld = minus(minus(all, prev?.all || []), memorized(parts.filter(p => p.kind === 'new'))).length > 0;
+  const whole = !prev || (since >= keys[0] && addedOld), before = k => !whole && k < since, free = open.filter(k => whole || k >= today);
+  const out = { start: keys[0], all, days: Object.fromEntries(keys.map((k, i) => [k, done[i].length ? done[i] : prev && (before(k) || !free.length) ? minus(prev.days[k] || [], minus([[0, AYAS - 1]], all)) : []])) };
+  if (free.length) { const held = keys.filter(k => done[keys.indexOf(k)].length || before(k)).flatMap(k => out.days[k]); splitPages(minus(all, held), all, free.length).forEach((r, i) => out.days[free[i]] = r); }
+  return out;
+}
+// كل مدى بأسماء السور: [{ s, from, to }] لجزء من سورة، و[{ s, last }] لسور كاملة متتالية
+function suraSpans(r) {
+  const out = [];
+  for (const [a, b] of joinRanges(r)) for (let s = suraOf(a); s <= suraOf(b); s++) {
+    const { start, ayas } = SURA[s - 1], from = Math.max(a, start) - start + 1, to = Math.min(b, start + ayas - 1) - start + 1, l = out.at(-1);
+    if (from === 1 && to === ayas) { if (l?.last === s - 1) l.last = s; else out.push({ s, last: s }); } else out.push({ s, from, to });
+  }
+  return out;
+}
+// نسبة الجزء بالصفحات: كل آية بوزنها من صفحتها، لأن الآيات تختلف في الطول
+function juzStats(all) {
+  const weight = r => byPage(r).reduce((n, { p, r }) => n + countAyas(r) / (PAGE_START[p] - PAGE_START[p - 1]), 0);
+  return Array.from({ length: 30 }, (_, i) => {
+    const lo = JUZ_START[i], hi = JUZ_START[i + 1] - 1, mine = within(all, lo, hi), whole = countAyas(mine) === hi - lo + 1;
+    return { juz: i + 1, from: pageOf(lo), to: pageOf(hi), spans: suraSpans([[lo, hi]]), whole, percent: whole ? 100 : mine.length ? Math.min(99, Math.max(1, Math.round(weight(mine) / weight([[lo, hi]]) * 100))) : 0 };
+  });
+}
+const pageStats = all => byPage(all).reduce((o, { p, r }) => { countAyas(r) === PAGE_START[p] - PAGE_START[p - 1] ? o.whole++ : o.part++; return o; }, { whole: 0, part: 0 });
 function mergeData(a, b) {   // يبقى الأحدث لكل يوم
   const days = { ...a.days };
   for (const [k, r] of Object.entries(b.days || {}))
@@ -628,7 +794,7 @@ function mergeData(a, b) {   // يبقى الأحدث لكل يوم
   settings.name = a.settings.name || b.settings?.name || a.settings.name;   // الاسم المكتوب على هذا الجهاز يبقى
   const list = x => Array.isArray(x?.settings?.tasks) ? x.settings.tasks : [], mine = list(a);   // ترتيب هذا الجهاز يبقى، وتُضاف أوراد النسخة
   settings.tasks = mine.length ? [...mine, ...list(b).filter(t => !mine.some(m => m.id === t?.id))] : list(b);
-  return { ...a, settings, days, content: newer ? { ...a.content, ...b.content } : a.content };
+  return { ...a, settings, days, quran: mergeQuran(a.quran, b.quran), content: newer ? { ...a.content, ...b.content } : a.content };
 }
 /* ----- مواقيت الصلاة: تُحسب داخل الجهاز بدون إنترنت ----- */
 // [الاسم, زاوية الفجر والعشاء أو اسم الطريقة في المكتبة, فروق ثابتة بالدقائق]
@@ -812,9 +978,10 @@ let KEY = 'wird'; try { const k = localStorage.getItem(CUR); if (isUser(k)) KEY 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const blank = () => ({ version: 1, settings: { dayStartHour: 3, onTimeLimit: 15, weekStart: 6, city: null, method: 'auto', asr: 'standard', offsets: {}, name: null, tasks: [] },   // name: null = لم يُسأل بعد، '' = اختار «لاحقًا»
-  content: { dua: '', duaVideo: '', hadith: '', lectureVideo: '', lectureTitle: '', nameVideo: '', doneOn: {}, nameSentences: ['', '', ''], lecturePoints: ['', '', ''], hadithAct: '', cycle: {}, updatedAt: 0 }, days: {} });
-const fix = s => { const b = blank(); return { ...b, ...s, settings: { ...b.settings, ...s?.settings }, content: { ...b.content, ...s?.content }, days: s?.days || {} }; };
-let S = blank(), dirty = false, timer, canSave = true, broken = false, raw = null;
+  content: { dua: '', duaVideo: '', hadith: '', lectureVideo: '', lectureTitle: '', nameVideo: '', duaTitle: '', nameTitle: '', doneOn: {}, nameNote: null, lectureNote: null, duaNote: null /* null = لم يُنقل القديم بعد */, nameSentences: ['', '', ''], lecturePoints: ['', '', ''], hadithAct: '', cycle: {}, updatedAt: 0 },
+  quran: { parts: [], since: null, plan: null } /* المحفوظ، ويوم أول إضافة، وقسمة الأسبوع */, days: {} });
+const fix = s => { const b = blank(); return { ...b, ...s, settings: { ...b.settings, ...s?.settings }, content: moveNotes({ ...b.content, ...s?.content }), quran: cleanQuran(s?.quran), days: s?.days || {} }; };
+let S = fix({}), dirty = false, timer, canSave = true, broken = false, raw = null;
 try { raw = localStorage.getItem(KEY); } catch { canSave = false; }
 try { S = fix(JSON.parse(raw || '{}')); } catch { broken = true; try { localStorage.setItem(KEY + '-broken', raw); } catch {} }   // تالف: تبقى نسخة منه ولا يُكتب فوقها
 function flush() {
@@ -829,15 +996,21 @@ if (S.content.nameSentences.some(Boolean) && !Object.values(S.days).some(d => d.
   const k = dayKey(S.content.updatedAt || Date.now(), S.settings.dayStartHour); S.days[k] = { ...S.days[k], notes: { 'name:0': { v: copy(S.content.nameSentences), t: 1 } } }; dirty = true;
 }
 let today = dayKey(Date.now(), S.settings.dayStartHour), view = today;
-const rec = k => ({ duaDone: false, hadithReviewed: false, tasks: {}, weekly: [], istighfar: 0, istighfarParents: 0, dhikrCount: 0, dhikr: '', blessings: ['', '', ''], excused: false, prayers: {}, ...S.days[k] });
+const rec = k => ({ duaDone: false, hadithReviewed: false, tasks: {}, weekly: [], istighfar: 0, istighfarParents: 0, dhikrCount: 0, dhikr: '', blessings: ['', '', ''], excused: false, prayers: {}, murajaaPart: [], newDone: {}, ...S.days[k] });   // murajaaPart: الآيات التي سُردت في ذلك اليوم، newDone: مراجعة الحفظ الجديد (بدون نقطة)
 function edit(fn, now) { const r = copy(rec(view)); fn(r); r.updatedAt = Date.now(); S.days[view] = r; save(now); }
 /* ما تكتبه عن الاسم والمحاضرة والحديث يُنسخ أيضًا في يوم الكتابة، فيبقى في «فوائد الأسبوع» بعد تغيير المحتوى */
-const NOTES = { name: 'nameSentences', lecture: 'lecturePoints', hadith: 'hadithAct' };
+const noteFields = kind => VIDEO_NOTES[kind] || ['hadithAct'];
 function writeNote(kind, fn) {
-  editContent(fn); const c = S.content;
-  edit(r => { r.notes = { ...r.notes, [`${kind}:${c.cycle[kind] || 0}`]: { v: copy(c[NOTES[kind]]), t: Date.now(), ...(kind === 'lecture' ? { title: c.lectureTitle, url: c.lectureVideo } : {}) } }; });
+  editContent(fn); const c = S.content, [note, title, video] = noteFields(kind);
+  edit(r => { r.notes = { ...r.notes, [`${kind}:${c.cycle[kind] || 0}`]: { v: c[note], t: Date.now(), ...(title ? { title: c[title], url: c[video] } : {}) } }; });
 }
-function newCycle(c, kind) { const k = NOTES[kind]; delete c.doneOn[kind]; c.cycle = { ...c.cycle, [kind]: Date.now() }; c[k] = Array.isArray(c[k]) ? ['', '', ''] : ''; if (kind === 'lecture') c.lectureTitle = ''; }
+function newCycle(c, kind) { const [note, title] = noteFields(kind); delete c.doneOn[kind]; c.cycle = { ...c.cycle, [kind]: Date.now() }; c[note] = ''; if (title) c[title] = ''; }
+// العنوان يصل بعد الكتابة: يُضاف لما كُتب عن نفس الفيديو في أيامه، ولا يُنقل النص ليوم آخر
+function stampTitle(kind) {
+  const c = S.content, [, title, video] = VIDEO_NOTES[kind], id = youtubeId(c[video] || '');
+  for (const d of Object.values(S.days)) { const n = d.notes?.[`${kind}:${c.cycle[kind] || 0}`]; if (n && (!n.url || youtubeId(String(n.url)) === id)) { n.title = c[title]; n.url = c[video]; } }
+}
+function setTitle(kind, t, auto) { S.content[VIDEO_NOTES[kind][1]] = t; stampTitle(kind); auto ? save(true) : editContent(() => {}); }   // العنوان التلقائي لا يُحسب تعديلًا للمحتوى
 function editContent(fn, now) { fn(S.content); S.content.updatedAt = Date.now(); save(now); }
 
 /* المواقيت: ما تكتبه المستخدمة بيدها يغلب، ثم المحفوظ لليوم السابق، ثم الحساب التلقائي */
@@ -906,7 +1079,7 @@ function renderTasks() {
   if (host.dataset.sig !== sig) {
     host.dataset.sig = sig;
     host.replaceChildren(...list.map((t, i) => {
-      if (!editTasks) { const c = el('input', { type: 'checkbox', id: 't-' + t.id, onchange: () => { edit(r => { r.tasks[t.id] = c.checked; }, true); render(); } }); return el('li', {}, el('label', {}, c, t.name)); }
+      if (!editTasks) { const c = el('input', { type: 'checkbox', id: 't-' + t.id, onchange: () => { if (t.id === 'murajaa') return setMurajaa(view, c.checked); edit(r => { r.tasks[t.id] = c.checked; }, true); render(); } }); return el('li', {}, el('label', {}, c, t.name)); }
       const pos = el('select', { ariaLabel: `ترتيب ${t.name}`, onchange: () => moveTask(t.id, +pos.value) }, ...list.map((_, n) => el('option', { value: n, textContent: n + 1 }))); pos.value = i;
       const del = el('button', { className: 'icon', ariaLabel: `حذف ${t.name}`, onclick: () => removeTask(t) }); del.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
       return el('li', { className: 'erow' }, pos, el('span', { textContent: t.name }), del);
@@ -932,8 +1105,7 @@ function lines(host, label, onEdit) {
   }
 }
 lines('#blessings', 'نعمة', (i, v) => edit(r => { r.blessings[i] = v; }));
-lines('#sentences', 'جملة', (i, v) => writeNote('name', c => { c.nameSentences[i] = v; }));
-lines('#points3', 'معلومة', (i, v) => writeNote('lecture', c => { c.lecturePoints[i] = v; }));
+for (const t of $$('[data-note]')) t.oninput = () => { const kind = t.dataset.note; writeNote(kind, c => { c[VIDEO_NOTES[kind][0]] = t.value; }); grow(t); };
 $('#hadithact').oninput = e => { writeNote('hadith', c => { c.hadithAct = e.target.value; }); grow(e.target); };
 
 for (const [id, name] of PRAYERS) {
@@ -972,22 +1144,39 @@ for (const b of $$('[data-weekly]')) b.onclick = () => {
 };
 
 /* الفيديو */
-const VTITLE = { duaVideo: 'شرح الدعاء', lectureVideo: 'محاضرة الأسبوع', nameVideo: 'اسم الأسبوع' }, VFLAG = { lectureVideo: 'lecture', nameVideo: 'name' };
+const VTITLE = { duaVideo: 'شرح الدعاء', lectureVideo: 'محاضرة الأسبوع', nameVideo: 'اسم الأسبوع' };
+const kindOf = video => Object.keys(VIDEO_NOTES).find(kind => VIDEO_NOTES[kind][2] === video);
 function setVideo(k, url) {
-  const kind = youtubeId(S.content[k] || '') && VFLAG[k], had = kind && [S.content[NOTES[kind]]].flat().some(Boolean), undo = copy(S);
-  const fresh = kind && (kind !== 'lecture' || had || S.content.doneOn.lecture);   // رابط محاضرة لم يُكتب عنها شيء ولم تتم = تصحيح للرابط
-  editContent(c => { c[k] = url; if (fresh) newCycle(c, kind); else if (kind) c.lectureTitle = ''; }, true);
-  if (k === 'lectureVideo') { writeNote('lecture', () => {}); fillTitle(); }
-  render(); if (had) toast('محتوى جديد. ما كتبتيه عن السابق محفوظ في «فوائد الأسبوع».', undo);
+  const kind = kindOf(k), [note, title] = VIDEO_NOTES[kind], old = youtubeId(S.content[k] || ''), had = old && S.content[note].trim(), undo = copy(S);
+  editContent(c => { c[k] = url; if (old && (had || c.doneOn[kind])) newCycle(c, kind); else if (old) c[title] = ''; }, true);   // رابط لم يُكتب عنه شيء ولم يتم = تصحيح للرابط
+  if (kind === 'lecture') writeNote(kind, () => {}); else stampTitle(kind);
+  fillTitle(kind); render(); if (had) toast('محتوى جديد. ما كتبتيه عن السابق محفوظ في «فوائد الأسبوع».', undo);
 }
-$('#lecttitle').oninput = e => writeNote('lecture', c => { c.lectureTitle = e.target.value; });
-async function fillTitle() {   // اسم الفيديو من يوتيوب، إذا كانت الخانة فارغة
-  const id = youtubeId(S.content.lectureVideo || ''); if (!id || S.content.lectureTitle) return;
+/* عنوان الفيديو من يوتيوب مباشرة وبدون مفتاح (oEmbed)، ويُرسل رقم الفيديو فقط. إذا لم يصل تظهر خانة لكتابته باليد */
+const titleState = {};   // kind: 'load' ينتظر، 'fail' لم يصل، 'edit' تعدّله بيدها
+async function fillTitle(kind) {
+  const [, title, video] = VIDEO_NOTES[kind], id = youtubeId(S.content[video] || ''), same = () => youtubeId(S.content[video] || '') === id && !S.content[title];
+  delete titleState[kind]; if (!id || !same()) return;
+  titleState[kind] = 'load'; let t = '';
   try {
-    const j = await (await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), { referrerPolicy: 'no-referrer' })).json();
-    if (typeof j.title !== 'string' || youtubeId(S.content.lectureVideo) !== id || S.content.lectureTitle || $('#lecttitle').value) return;
-    writeNote('lecture', c => { c.lectureTitle = j.title.slice(0, 150); }); render();
-  } catch {}   // بدون إنترنت: تكتبه بيدها
+    const j = await (await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), { referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(10000) })).json();
+    if (typeof j.title === 'string') t = j.title.trim().slice(0, 150);
+  } catch {}
+  if (!same()) return;
+  if (t) { delete titleState[kind]; setTitle(kind, t, true); } else titleState[kind] = 'fail';
+  render();
+}
+function renderTitle(host) {
+  const kind = host.dataset.title, [, title, video] = VIDEO_NOTES[kind], t = S.content[title], st = t && titleState[kind] !== 'edit' ? '' : titleState[kind], inp = host.querySelector('input');
+  if (inp && document.activeElement === inp) return;
+  const sig = JSON.stringify([t, st, !!youtubeId(S.content[video] || '')]); if (host.dataset.sig === sig) return; host.dataset.sig = sig;
+  if (st === 'load') host.replaceChildren(el('p', { className: 'note', textContent: 'جارٍ إحضار عنوان الفيديو...' }));
+  else if (t && st !== 'edit') host.replaceChildren(el('b', { dir: 'auto', textContent: t }), el('button', { className: 'link', textContent: 'تعديل العنوان', onclick: () => { titleState[kind] = 'edit'; renderTitle(host); host.querySelector('input').focus(); } }));
+  else if (st === 'edit' || youtubeId(S.content[video] || '')) {
+    const i = el('input', { className: 'name', type: 'text', dir: 'auto', maxLength: 150, autocomplete: 'off', enterKeyHint: 'done', value: t, placeholder: 'اكتبي عنوان الفيديو', oninput: () => setTitle(kind, i.value),
+      onkeydown: e => { if (e.key === 'Enter') i.blur(); }, onblur: () => { save(true); host.dataset.sig = ''; if (S.content[title].trim()) delete titleState[kind]; else if (st === 'edit') fillTitle(kind); renderTitle(host); } });
+    host.replaceChildren(el('label', {}, el('span', { className: 'sub', textContent: st === 'fail' ? 'لم يصل العنوان من يوتيوب. اكتبيه هنا:' : 'عنوان الفيديو' }), i));
+  } else host.replaceChildren();
 }
 const changing = new Set();
 function renderVideo(host) {
@@ -1087,6 +1276,14 @@ function renderCity() {
   host.append(form, msg, hits);
 }
 
+const REVIEW = { done: ['✓', 'راجعتِ'], missed: ['فات', 'فات بدون مراجعة'], excused: ['عذر', 'يوم عذر'], today: ['اليوم', 'اليوم لم ينتهِ بعد'], next: ['', 'لم يأتِ بعد'], before: ['', 'قبل أول استخدام'] };
+function reviewBox(keys, isW) {
+  const r = reviewDays(keys, S.days, today), of = r.done + r.missed, grid = el('ul', { className: 'rdays' });
+  r.list.forEach(({ k, st }, i) => { const li = el('li', { className: 'r-' + st }, el('span', { textContent: isW ? wd.format(keyDate(k)).replace(/^ال/, '') : i + 1, ariaHidden: true }), el('b', { textContent: REVIEW[st][0], ariaHidden: true })); li.append(el('i', { className: 'vh', textContent: `${fullDate.format(keyDate(k))}: ${REVIEW[st][1]}` })); if (!isW && !i) li.style.gridColumnStart = (keyDate(k).getDay() - S.settings.weekStart + 7) % 7 + 1; grid.append(li); });
+  const say = r.done ? `${plural(r.done, 'يوم واحد', 'يومان', 'أيام', 'يومًا')} من ${of}` : of ? `0 من ${of}` : 'لا يوجد يوم مكتمل بعد';
+  return el('div', { className: 'review' }, el('h3', {}, isW ? 'مراجعة القرآن في الأسبوع' : 'مراجعة القرآن في الشهر', el('small', { textContent: `راجعتِ: ${say}${r.excused ? `، والعذر ${plural(r.excused, 'يوم واحد', 'يومان', 'أيام', 'يومًا')}` : ''}` })), grid,
+    ...(isW ? [el('p', { className: 'note', textContent: 'اليوم الحالي لا يُحسب فائتًا قبل أن ينتهي. يوم العذر محايد ولا يدخل في العدد.' })] : []));
+}
 const anchor = { week: today, month: today };
 function renderPeriod(type) {
   const host = $('#' + type), isW = type === 'week', open = host.querySelector('details')?.open;
@@ -1123,7 +1320,7 @@ function renderPeriod(type) {
   const chart = el('div', { className: 'box chart', role: 'group', ariaLabel: `${isW ? 'نقاط الأسبوع' : 'نقاط الشهر'} لكل يوم، القيم في الجدول أسفل الرسم` }, plot, xl, tip);
   const tb = el('tbody'); keys.filter(k => k <= today).forEach(k => tb.append(el('tr', {}, el('td', { textContent: fullDate.format(keyDate(k)) }), el('td', { textContent: dayPoints(S.days[k]) + (S.days[k]?.excused ? ' (عذر)' : '') }))));
   const det = el('details', { open: !!open }, el('summary', { textContent: 'عرض الأرقام في جدول' }), el('table', {}, el('thead', {}, el('tr', {}, el('th', { textContent: 'اليوم' }), el('th', { textContent: 'النقاط' }))), tb));
-  host.replaceChildren(head, stats, chart, el('p', { className: 'note', textContent: `${current ? 'عمود الرمل هو اليوم ولم يكتمل بعد. ' : ''}المتوسط يحسب الأيام المكتملة فقط، بدون أيام العذر.` }), det);
+  host.replaceChildren(head, stats, chart, el('p', { className: 'note', textContent: `${current ? 'عمود الرمل هو اليوم ولم يكتمل بعد. ' : ''}المتوسط يحسب الأيام المكتملة فقط، بدون أيام العذر.` }), det, reviewBox(keys, isW));
 }
 
 /* ========== فوائد الأسبوع: ورقة A4 تُرسم على canvas (200 نقطة في البوصة) ========== */
@@ -1144,50 +1341,79 @@ function wrapText(g, text, w) {
   }
   return out;
 }
-/* حجم الخط ثابت. إذا امتلأت الورقة يكمل القسم في ورقة جديدة. ← [{ canvas, links }] */
+/* كل ملخص مربع مستقل. حتى تكفي ورقة A4 واحدة: يصغر الخط، ثم تقصر صورة الشاطئ، ثم يصغر الخط إلى أقل حجم يُقرأ. إذا زاد النص عن ذلك يكمل في ورقة ثانية ولا يُقطع. ← [{ canvas, links }] */
 const PW = 1654, PH = 2339;
 function drawSheets(keys, d) {
-  const W = PW, H = PH, M = 110, GAP = 44, z = 30, UI = '"IBM Plex Sans Arabic",Tahoma,sans-serif', bottom = H - 80, foot = z * .7, topOf = p => p ? 310 : 552;
-  const ink = css('--ink'), muted = css('--muted'), sea = css('--sea-ink'), bold = `600 ${z}px ${UI}`, normal = `400 ${z}px ${UI}`, g = el('canvas').getContext('2d');
-  const right = d.blessings.length ? [{ title: 'نعم الأسبوع', color: css('--lemon'), groups: d.blessings.map(b => ({ head: wd.format(keyDate(b.key)), items: b.items })) }] : [];
-  const left = [['معلومات سأطبقها من المحاضرة', '--seafoam', d.lecture.map(l => ({ head: l.title, url: l.url, items: l.items }))], ['سأعمل به من الحديث', '--ice', d.hadith.length ? [{ items: d.hadith }] : []], ['جمل عن اسم الأسبوع', '--shell', d.name.length ? [{ items: d.name }] : []]]
-    .filter(x => x[2].length).map(([title, c, groups]) => ({ title, color: css(c), groups }));
-  const cols = [right, left].filter(c => c.length), cw = (W - 2 * M - GAP * (cols.length - 1)) / cols.length, inner = cw - 2 * z, pages = [];
-  cols.forEach((col, ci) => {
-    const xr = W - M - ci * (cw + GAP); let p = 0, y = topOf(0);
-    for (const b of col) {
-      const rows = [];   // سطر = { h, keep: يبقى مع السطر الذي بعده, ops: [نص, خط, إزاحة, لون], url }
-      for (const gr of b.groups) {
-        g.font = bold; if (gr.head) for (const l of wrapText(g, gr.head, inner)) rows.push({ h: z * 1.7, keep: true, ops: [[l, bold, 0, gr.url === undefined ? muted : ink]] });
-        if (gr.url) rows.push({ h: z * 1.7, keep: true, ops: [], url: gr.url });
-        g.font = normal; gr.items.forEach((t, i) => { wrapText(g, t, inner - z * 1.3).forEach((l, li) => rows.push({ h: z * 1.7, ops: [...(li ? [] : [[String(i + 1), bold, 0, muted]]), [l, normal, z * 1.3, ink]] })); rows.at(-1).h += z * .25; });
-        rows.at(-1).h += z * .3; rows.at(-1).keep = false;
+  const W = PW, H = PH, M = 100, GAP = 36, UI = '"IBM Plex Sans Arabic",Tahoma,sans-serif', full = W - 2 * M, half = (full - GAP) / 2, bottom = H - 80, topOf = p => p || short ? 310 : 552;
+  let short = false;
+  const ink = css('--ink'), muted = css('--muted'), sea = css('--sea-ink'), m = el('canvas').getContext('2d');
+  const boxes = [...d.lecture.map(x => ({ kind: 'فوائد من المحاضرة', color: '--seafoam', ...x })), ...d.dua.map(x => ({ kind: 'فوائد من شرح الدعاء', color: '--ice', ...x })),
+    ...d.name.map(x => ({ kind: 'ملخص أسماء الله الحسنى', color: '--shell', ...x })), ...d.hadith.map(text => ({ kind: 'سأعمل به من الحديث', color: '--dune', text })),
+    ...(d.blessings.length ? [{ kind: 'نعم الأسبوع', color: '--lemon', days: d.blessings }] : [])];
+  // محتوى مربع بعرض w وخط z: أسطر { h, ops: [نص, خط, إزاحة, لون, نزول], url }
+  const rowsOf = (b, w, z, split) => {
+    const bold = `600 ${z}px ${UI}`, normal = `400 ${z}px ${UI}`, inner = w - 2 * z, lh = z * 1.65, rows = [];
+    const text = (t, f, c, width = inner, dx = 0) => { m.font = f; return wrapText(m, t, width).map(l => ({ h: lh, ops: [[l, f, dx, c, 0]] })); };
+    if (b.title) rows.push(...text(b.title, bold, ink));
+    if (b.url) rows.push({ h: lh, ops: [], url: b.url });
+    if (b.text) { const t = text(b.text, normal, ink); if (rows.length) rows.at(-1).h += z * .35; rows.push(...t); }
+    if (b.days) {
+      const n = split || w < full ? 1 : Math.min(3, b.days.length), cw = (inner - (n - 1) * z * 1.4) / n;
+      for (let i = 0; i < b.days.length; i += n) {
+        const cells = b.days.slice(i, i + n).map((day, c) => { const dx = c * (cw + z * 1.4);
+          return [...text(wd.format(keyDate(day.key)), bold, muted, cw, dx), ...day.items.flatMap((t, j) => { const l = text(t, normal, ink, cw - z * 1.3, dx + z * 1.3); l[0].ops.push([String(j + 1), bold, dx, muted, 0]); return l; })]; });
+        for (let r = 0; r < Math.max(...cells.map(c => c.length)); r++) rows.push({ h: lh, ops: cells.flatMap(c => c[r]?.ops || []) });
+        rows.at(-1).h += z * .5;
       }
-      let box = null;
-      const open = more => { box = { xr, y, h: z * 3, color: b.color, ops: [[b.title + (more ? ' (تابع)' : ''), `600 ${z * 1.25}px ${UI}`, 0, ink, z * 2.15]], links: [] }; (pages[p] ??= []).push(box); };
-      rows.forEach((r, i) => {
-        let need = r.h + foot; for (let j = i; rows[j].keep && rows[j + 1]; j++) need += rows[j + 1].h;
-        if (!box) { if (y > topOf(p) && y + z * 3 + need > bottom) y = topOf(++p); open(false); }
-        else if (y + box.h + need > bottom) { box.h += foot; y = topOf(++p); open(true); }
-        for (const [t, f, dx, c] of r.ops) box.ops.push([t, f, dx, c, box.h + z * 1.3]);
-        if (r.url) box.links.push([r.url, box.h]);
-        box.h += r.h;
-      });
-      box.h += foot; y += box.h + GAP;
     }
-  });
+    return rows;
+  };
+  const headH = z => z * 2.9, sum = rows => rows.reduce((s, r) => s + r.h, 0), heightOf = (rows, z) => headH(z) + sum(rows) + z * .8;
+  // أقصر ترتيب: كل صف مربع واحد عريض أو مربعان متجاوران بنفس الارتفاع
+  const arrange = z => {
+    const wide = boxes.map(b => rowsOf(b, full, z)), slim = boxes.map(b => rowsOf(b, half, z)), best = Array(boxes.length + 1); best[boxes.length] = { total: 0, rows: [] };
+    for (let i = boxes.length - 1; i >= 0; i--) {
+      const one = heightOf(wide[i], z); best[i] = { total: one + GAP + best[i + 1].total, rows: [{ h: one, cells: [[boxes[i], wide[i], full]] }, ...best[i + 1].rows] };
+      if (i + 1 < boxes.length) { const two = Math.max(heightOf(slim[i], z), heightOf(slim[i + 1], z)), t = two + GAP + best[i + 2].total;
+        if (t <= best[i].total) best[i] = { total: t, rows: [{ h: two, cells: [[boxes[i], slim[i], half], [boxes[i + 1], slim[i + 1], half]] }, ...best[i + 2].rows] }; }
+    }
+    return best[0];
+  };
+  let z = 32, plan = arrange(z); const over = () => plan.total > bottom - topOf(0) + GAP;
+  while (over() && z > 25) plan = arrange(--z);
+  if (over()) short = true;
+  while (over() && z > 21) plan = arrange(--z);
+  if (over()) { short = false; plan = arrange(z = 26); }
+  const pages = [[]]; let p = 0, y = topOf(0);
+  const put = (b, rows, w, h, x, more) => {
+    const box = { x, y, w, h, color: css(b.color), ops: [[b.kind + (more ? ' (تابع)' : ''), `600 ${z * 1.2}px ${UI}`, 0, sea, z * 1.95]], links: [] }; let at = headH(z);
+    for (const r of rows) { for (const [t, f, dx, c] of r.ops) box.ops.push([t, f, dx, c, at + z * 1.1]); if (r.url) box.links.push([r.url, at]); at += r.h; }
+    (pages[p] ??= []).push(box);
+  };
+  for (const row of plan.rows) {
+    if (y + row.h > bottom && row.h <= bottom - topOf(1)) y = topOf(++p);
+    if (y + row.h <= bottom) { row.cells.forEach(([b, rows, w], i) => put(b, rows, w, row.h, W - M - i * (half + GAP))); y += row.h + GAP; continue; }
+    for (const [b] of row.cells) {   // أطول من ورقة كاملة: يُقسم على أكثر من ورقة
+      let rest = rowsOf(b, full, z, true), more = false;
+      while (rest.length) {
+        if (y + headH(z) + z * 12 > bottom && y > topOf(p)) y = topOf(++p);
+        let n = 0, h = headH(z) + z * .8; while (n < rest.length && y + h + rest[n].h <= bottom) h += rest[n++].h;
+        put(b, rest.slice(0, n), full, h, W - M, more); rest = rest.slice(n); more = true; y = rest.length ? topOf(++p) : y + h + GAP;
+      }
+    }
+  }
   return pages.map((boxes, i) => {
-    const canvas = el('canvas', { width: W, height: H }), g = canvas.getContext('2d'), links = [], first = !i;
+    const canvas = el('canvas', { width: W, height: H }), g = canvas.getContext('2d'), links = [], first = !i && !short;
     g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
     if (heroImg.complete && heroImg.naturalWidth) first ? g.drawImage(heroImg, 0, 170, 2200, 470, -90, 0, W + 180, 392) : g.drawImage(heroImg, 0, 340, 2200, 160, -90, 0, W + 180, 133);
     g.fillStyle = ink; g.font = `700 ${first ? 96 : 60}px Amiri,serif`; g.fillText('فوائد الأسبوع', W - M, first ? 420 : 212);
     g.fillStyle = muted; g.font = `400 34px ${UI}`; g.fillText(weekTitle(keys), W - M, first ? 506 : 270);
     if (pages.length > 1) { g.textAlign = 'left'; g.fillText(`ورقة ${i + 1} من ${pages.length}`, M, first ? 506 : 270); g.textAlign = 'right'; }
     for (const b of boxes) {
-      g.fillStyle = b.color; g.fillRect(b.xr - cw, b.y, cw, b.h); g.strokeStyle = css('--line'); g.lineWidth = 2; g.strokeRect(b.xr - cw, b.y, cw, b.h);
-      for (const [t, f, dx, c, yy] of b.ops) { g.direction = /^[^\u0590-\u08FF]*[A-Za-z]/.test(t) ? 'ltr' : 'rtl'; g.font = f; g.fillStyle = c; g.fillText(t, b.xr - z - dx, b.y + yy); }
-      g.direction = 'ltr'; g.font = normal; g.fillStyle = sea;
-      for (const [url, yy] of b.links) { const t = url.replace('https://', ''), w = g.measureText(t).width, x = b.xr - z - w; g.fillText(t, b.xr - z, b.y + yy + z * 1.3); g.fillRect(x, b.y + yy + z * 1.45, w, 2); links.push({ x, y: b.y + yy, w, h: z * 1.7, url }); }
+      g.fillStyle = b.color; g.fillRect(b.x - b.w, b.y, b.w, b.h); g.strokeStyle = css('--line'); g.lineWidth = 2; g.strokeRect(b.x - b.w, b.y, b.w, b.h);
+      for (const [t, f, dx, c, yy] of b.ops) { g.direction = /^[^\u0590-\u08FF]*[A-Za-z]/.test(t) ? 'ltr' : 'rtl'; g.font = f; g.fillStyle = c; g.fillText(t, b.x - z - dx, b.y + yy); }
+      g.direction = 'ltr'; g.font = `400 ${z}px ${UI}`; g.fillStyle = sea;
+      for (const [url, yy] of b.links) { const t = url.replace('https://', ''), w = g.measureText(t).width, x = b.x - z - w; g.fillText(t, b.x - z, b.y + yy + z * 1.1); g.fillRect(x, b.y + yy + z * 1.28, w, 2); links.push({ x, y: b.y + yy, w, h: z * 1.6, url }); }
       g.direction = 'rtl';
     }
     return { canvas, links };
@@ -1198,16 +1424,16 @@ function renderSummary() {
   const keys = weekKeys(sumAnchor, S.settings.weekStart), d = weekNotes(keys, S.days);
   const nav = (l, k, dis, path) => { const b = el('button', { className: 'icon', ariaLabel: l, disabled: dis, onclick: () => { sumAnchor = k; renderSummary(); } }); b.innerHTML = `<svg viewBox="0 0 24 24"><path d="${path}"/></svg>`; return b; };
   $('#sumnav').replaceChildren(nav('الأسبوع السابق', addDays(keys[0], -1), false, 'M9 5l7 7-7 7'), el('b', { textContent: `${shortDate.format(keyDate(keys[0]))} إلى ${shortDate.format(keyDate(keys[6]))}` }), nav('الأسبوع التالي', addDays(keys[6], 1), keys.includes(today), 'M15 5l-7 7 7 7'));
-  const n = d.blessings.length + d.name.length + d.lecture.length + d.hadith.length;
+  const n = d.blessings.length + d.name.length + d.dua.length + d.lecture.length + d.hadith.length;
   $('#sumbtns').hidden = !n; sheets = [];
-  if (!n) { $('#sheets').replaceChildren(); $('#sumnote').textContent = 'لا توجد كتابة في هذا الأسبوع بعد. ما تكتبينه في النعم والمحاضرة والحديث واسم الأسبوع يُجمع هنا تلقائيًا.'; return; }
+  if (!n) { $('#sheets').replaceChildren(); $('#sumnote').textContent = 'لا توجد كتابة في هذا الأسبوع بعد. ما تكتبينه في النعم والحديث وملخصات الفيديو يُجمع هنا تلقائيًا.'; return; }
   sheets = drawSheets(keys, d); const many = sheets.length > 1;
-  $('#sumnote').textContent = many ? `الملخص في ${plural(sheets.length, '', 'ورقتين', 'أوراق', 'ورقة')} A4. ملف PDF يجمعها كلها.` : 'ورقة A4 واحدة، جاهزة للطباعة أو الإرسال.';
+  $('#sumnote').textContent = many ? `النص أطول من ورقة واحدة، فصار في ${plural(sheets.length, '', 'ورقتين', 'أوراق', 'ورقة')} A4. ملف PDF يجمعها كلها.` : 'ورقة A4 واحدة، جاهزة للطباعة أو الإرسال.';
   $('#save-img').hidden = many;
   $('#sheets').replaceChildren(...sheets.map(({ canvas, links }, i) => {
     canvas.setAttribute('role', 'img');
-    canvas.ariaLabel = i ? `ورقة ${i + 1}` : ['فوائد الأسبوع', weekTitle(keys), ...d.blessings.flatMap(b => [wd.format(keyDate(b.key)), ...b.items]), ...d.lecture.flatMap(l => [l.title, ...l.items]), ...d.hadith, ...d.name].filter(Boolean).join('. ');
-    const page = el('div', { className: 'sheet' }, canvas, ...links.map(l => { const a = el('a', { href: l.url, target: '_blank', rel: 'noopener', ariaLabel: 'فتح المحاضرة في يوتيوب' }); Object.assign(a.style, { left: l.x / PW * 100 + '%', top: l.y / PH * 100 + '%', width: l.w / PW * 100 + '%', height: l.h / PH * 100 + '%' }); return a; }));
+    canvas.ariaLabel = i ? `ورقة ${i + 1}` : ['فوائد الأسبوع', weekTitle(keys), ...d.blessings.flatMap(b => [wd.format(keyDate(b.key)), ...b.items]), ...[...d.lecture, ...d.dua, ...d.name].flatMap(l => [l.title, l.text]), ...d.hadith].filter(Boolean).join('. ');
+    const page = el('div', { className: 'sheet' }, canvas, ...links.map(l => { const a = el('a', { href: l.url, target: '_blank', rel: 'noopener', ariaLabel: 'فتح الفيديو في يوتيوب' }); Object.assign(a.style, { left: l.x / PW * 100 + '%', top: l.y / PH * 100 + '%', width: l.w / PW * 100 + '%', height: l.h / PH * 100 + '%' }); return a; }));
     return el('div', {}, page, ...(many ? [el('button', { className: 'btn', textContent: `حفظ صورة الورقة ${i + 1}`, onclick: () => saveImage(i) })] : []));
   }));
 }
@@ -1222,27 +1448,120 @@ $('#save-pdf').onclick = async () => {
   download(pdfFromPages(pages, PW, PH), sheetName('pdf'));
 };
 
+/* ========== محفوظي من القرآن ========== */
+const pagesText = list => { const g = []; for (const p of list) { const l = g.at(-1); if (l && p === l[1] + 1) l[1] = p; else g.push([p, p]); } return (list.length > 1 ? 'صفحات ' : 'صفحة ') + g.map(([a, b]) => a === b ? a : `${a} إلى ${b}`).join('، '); };
+const pageList = r => byPage(r).map(x => x.p), pageCount = n => plural(n, 'صفحة واحدة', 'صفحتان', 'صفحات', 'صفحة');
+const spanText = x => x.last ? (x.s === x.last ? `${SURA[x.s - 1].name} كاملة` : `من ${SURA[x.s - 1].name} إلى ${SURA[x.last - 1].name}`) : `${SURA[x.s - 1].name}، ${x.from === x.to ? `آية ${x.from}` : `الآيات ${x.from} إلى ${x.to}`}`;
+const kindText = p => isFreshHifz(p, today) ? `حفظ جديد، اليوم ${hifzDay(p, today)} من ${HIFZ_DAYS}` : p.kind === 'new' ? 'حفظ جديد، انتهت مراجعته اليومية' : 'حفظ قديم';
+const thisWeek = () => weekKeys(today, S.settings.weekStart);
+function refreshPlan() { const p = weekPlan(S.quran, thisWeek(), today, S.days); if (p !== S.quran.plan) { S.quran.plan = p; save(); } }
+function editDay(k, fn) { const r = copy(rec(k)); fn(r); r.updatedAt = Date.now(); S.days[k] = r; save(true); render(); }
+// «سردته» وبند المراجعة في الأوراد شيء واحد: نفس العلامة ونفس النقطة. ويُحفظ معها ما سُرد حتى لا تغيّره قسمة جديدة
+function setMurajaa(k, on) { refreshPlan(); editDay(k, r => { r.tasks.murajaa = on; r.murajaaPart = on ? copy(S.quran.plan?.days[k] || []) : []; }); }
+let openSura = 0, bulk = false;
+function setParts(parts) { if (!S.quran.parts.length) S.quran.since = today; S.quran.parts = parts; if (!parts.length) S.quran.since = null; save(true); render(); }
+function addHifz(list, kind) {   // list = [[سورة, من, إلى]]
+  const undo = copy(S), before = countAyas(memorized(S.quran.parts)), id = 'q' + Date.now().toString(36);
+  const parts = list.reduce((a, [s, from, to], i) => addPart(a, { id: `${id}-${i}`, s, from, to, kind, added: today }), S.quran.parts);
+  if (countAyas(memorized(parts)) === before) return toast('هذه الآيات مسجلة في محفوظك من قبل.');
+  if (!bulk) openSura = 0; setParts(parts);
+  toast(`سُجّل ${kind === 'new' ? 'حفظًا جديدًا' : 'حفظًا قديمًا'}: ${list.length > 1 ? plural(list.length, '', 'سورتان', 'سور', 'سورة') : SURA[list[0][0] - 1].name}`, undo);
+}
+function dropParts(gone, name) { const undo = copy(S); setParts(S.quran.parts.filter(p => !gone.includes(p))); toast(`أُزيل من محفوظك: ${name}`, undo); }
+
+function suraRow(s) {
+  const { name, ayas, start } = SURA[s - 1], parts = S.quran.parts.filter(p => p.s === s), n = parts.reduce((t, p) => t + p.to - p.from + 1, 0), open = openSura === s;
+  const c = el('input', { type: 'checkbox', checked: n === ayas, indeterminate: n > 0 && n < ayas, ariaLabel: `حفظت سورة ${name}`, onchange: () => {
+    if (n === ayas) return dropParts(parts, name);
+    if (bulk) return addHifz([[s, 1, ayas]], 'old');
+    openSura = open ? 0 : s; renderSuras(); $(`#sura-${s} input[type=checkbox]`).focus({ preventScroll: true }); } });
+  const info = `${plural(ayas, 'آية', 'آيتان', 'آيات', 'آية')}، ${pagesText(pageList([[start, start + ayas - 1]]))}`, state = !n ? '' : n === ayas && parts.length === 1 ? kindText(parts[0]) : n === ayas ? 'محفوظة كاملة' : `محفوظ منها ${n} من ${ayas}`;
+  const li = el('li', { id: 'sura-' + s, className: n === ayas ? 'on' : '' }, el('div', { className: 'qrow' },
+    el('label', {}, c, el('span', {}, el('b', { textContent: `${s}. ${name}` }), el('small', { textContent: info }), ...(state ? [el('small', { className: 'qstate', textContent: state })] : []))),
+    el('button', { className: 'link', textContent: open ? 'إغلاق' : 'تحديد آيات', ariaExpanded: open, ariaLabel: `${open ? 'إغلاق' : 'تحديد آيات'}: ${name}`, onclick: () => { openSura = open ? 0 : s; renderSuras(); $(`#sura-${s} button`).focus({ preventScroll: true }); } })));
+  if (!open) return li;
+  const box = el('div', { className: 'qopen' });
+  for (const p of parts) {
+    const t = p.from === 1 && p.to === ayas ? 'السورة كاملة' : `من آية ${p.from} إلى آية ${p.to}`, del = el('button', { className: 'icon', ariaLabel: `حذف ${name}، ${t}`, onclick: () => dropParts([p], `${name}، ${t}`) }); del.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    box.append(el('div', { className: 'qpart' }, el('span', { textContent: `${t}: ${kindText(p)}` }), del));
+  }
+  if (n < ayas) {
+    const num = (v, l) => el('input', { type: 'number', lang: 'en', inputMode: 'numeric', min: 1, max: ayas, value: v, ariaLabel: `${l} آية، ${name}`, onfocus: e => e.target.select() }), from = num(1, 'من'), to = num(ayas, 'إلى');
+    const err = el('p', { className: 'err', role: 'alert', hidden: true, textContent: `اكتبي رقمين من 1 إلى ${ayas}، والأول قبل الثاني.` });
+    const go = kind => () => { const a = +from.value, b = +to.value; if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b > ayas || a > b) { err.hidden = false; return; } addHifz([[s, a, b]], kind); };
+    from.oninput = to.oninput = () => err.hidden = true;
+    box.append(el('div', { className: 'qfrom' }, el('label', {}, 'من آية', from), el('label', {}, 'إلى آية', to)), err,
+      el('div', { className: 'row' }, el('button', { className: 'btn', textContent: 'حفظ قديم', onclick: go('old') }), el('button', { className: 'btn', textContent: 'حفظ جديد', onclick: go('new') })));
+  }
+  li.append(box); return li;
+}
+const suraSig = [];
+function renderSuras() {
+  const host = $('#q-list'), q = plain($('#q-find').value.trim()), num = parseInt(q, 10);
+  if (!host.children.length) host.append(...SURA.map(() => el('li')));
+  SURA.forEach(({ name }, i) => {
+    const s = i + 1, sig = JSON.stringify([S.quran.parts.filter(p => p.s === s), openSura === s, bulk, today]);
+    if (suraSig[i] !== sig) { suraSig[i] = sig; host.children[i].replaceWith(suraRow(s)); }
+    host.children[i].hidden = !!q && !plain(name).includes(q) && num !== s;
+  });
+  $('#q-none').hidden = [...host.children].some(li => !li.hidden);
+  $('#q-bulkbox').hidden = !bulk; $('#q-bulk').textContent = bulk ? 'تم' : 'تعليم كل حفظي السابق مرة واحدة'; $('#q-bulk').ariaExpanded = bulk; $('#q-bulk').classList.toggle('sea', bulk);
+}
+for (const [i, { name }] of SURA.entries()) for (const id of ['#q-a', '#q-b']) $(id).append(el('option', { value: i + 1, textContent: `${i + 1}. ${name}` }));
+$('#q-a').value = 78; $('#q-b').value = 114;
+$('#q-find').oninput = renderSuras;
+const setBulk = on => { bulk = on; openSura = 0; if (on) $('#q-all').open = true; renderSuras(); };
+$('#q-bulk').onclick = () => setBulk(!bulk);
+$('#q-addall').onclick = () => { const [a, b] = [+$('#q-a').value, +$('#q-b').value].sort((x, y) => x - y); addHifz(Array.from({ length: b - a + 1 }, (_, i) => [a + i, 1, SURA[a + i - 1].ayas]), 'old'); };
+
+function renderQuran() {
+  const { parts, plan, since } = S.quran, all = memorized(parts), juz = juzStats(all), pg = pageStats(all), r = rec(today), done = !!r.tasks.murajaa;
+  const stat = (n, t) => el('p', {}, el('b', { textContent: n }), ' ' + t);
+  $('#q-stats').replaceChildren(stat(juz.filter(j => j.whole).length, 'أجزاء كاملة من 30'), stat(pg.whole, 'صفحات كاملة من 604'), ...(pg.part ? [stat(pg.part, 'صفحات محفوظ بعضها')] : []));
+  /* ورد اليوم */
+  const mine = recited(S.days, today), part = done && mine.length ? mine : plan?.days[today] || [], list = pageList(part);
+  $('#q-date').textContent = fullDate.format(keyDate(today));
+  $('#q-part').replaceChildren(...(!parts.length ? [el('p', { className: 'qempty', textContent: 'علّمي ما تحفظينه من قائمة السور، وسيظهر ورد كل يوم هنا.' }), el('button', { className: 'btn', textContent: 'تعليم كل حفظي السابق', onclick: () => { setBulk(true); $('#q-suras').scrollIntoView(); } })]
+    : [el('p', { className: 'qpages' }, el('b', { textContent: pagesText(list) }), ` (${pageCount(list.length)})`), el('ul', {}, ...suraSpans(part).map(x => el('li', { textContent: spanText(x) })))]));
+  $('#q-done').hidden = !parts.length && !done; $('#q-done').ariaPressed = done; $('#q-point').hidden = !parts.length;
+  /* الأسبوع */
+  $('#q-week').hidden = !parts.length;
+  $('#q-days').replaceChildren(...thisWeek().map(k => { const d = S.days[k], ok = d?.tasks?.murajaa, x = recited(S.days, k), pages = pageList(ok && x.length ? x : plan?.days[k] || []);
+    const st = ok && (x.length || !(k < since)) ? '✓ سُرد' : d?.excused ? 'يوم عذر' : k === today ? 'اليوم' : k > today ? '' : k < since ? 'قبل البداية' : pages.length ? 'لم يُسرد' : 'وُزّع على الأيام الباقية';
+    return el('tr', { className: k === today ? 'now-row' : '' }, el('td', { textContent: wd.format(keyDate(k)) }), el('td', { textContent: pages.length ? pagesText(pages).replace(/^\S+ /, '') : '—' }), el('td', { textContent: pages.length || '' }), el('td', { className: ok ? 'ok' : 'none', textContent: st })); }));
+  /* الحفظ الجديد */
+  const fresh = parts.filter(p => isFreshHifz(p, today)); $('#q-new').hidden = !fresh.length;
+  $('#q-newcount').textContent = `${fresh.filter(p => r.newDone[p.id]).length} من ${fresh.length} اليوم`;
+  $('#q-newlist').replaceChildren(...fresh.map(p => { const rg = [partRange(p)], c = el('input', { type: 'checkbox', id: 'n-' + p.id, checked: !!r.newDone[p.id], onchange: () => { editDay(today, r => { r.newDone = { ...r.newDone, [p.id]: c.checked }; }); document.getElementById('n-' + p.id)?.focus({ preventScroll: true }); } });
+    return el('li', {}, el('label', { className: c.checked ? 'on' : '' }, c, el('span', {}, suraSpans(rg).map(spanText).join('، '), el('small', { textContent: `${pagesText(pageList(rg))}. اليوم ${hifzDay(p, today)} من ${HIFZ_DAYS}` })))); }));
+  /* السور والأجزاء */
+  $('#q-count').textContent = `${SURA.filter((s, i) => countAyas(within(all, s.start, s.start + s.ayas - 1)) === s.ayas).length} من 114 كاملة`; renderSuras();
+  $('#q-juz').replaceChildren(...juz.map(j => { const bar = el('i'); bar.style.width = j.percent + '%';
+    return el('li', { className: j.whole ? 'on' : '' }, el('div', { className: 'qjuz' }, el('b', { textContent: `الجزء ${j.juz}` }), el('span', { textContent: `صفحات ${j.from} إلى ${j.to}` }), el('strong', { textContent: (j.whole ? '✓ ' : '') + j.percent + '%' })), el('div', { className: 'qbar', ariaHidden: true }, bar), el('small', { textContent: j.spans.map(spanText).join('، ') })); }));
+}
+$('#q-done').onclick = () => setMurajaa(today, !rec(today).tasks.murajaa);
+
 let tab = 'day';
 function render() {
+  refreshPlan();
   const r = rec(view), c = S.content, isToday = view === today;
   $('#hello').textContent = `أهلًا ${S.settings.name} ▾`; $('#hello').hidden = !S.settings.name;
   $('#date').textContent = fullDate.format(keyDate(view)); $('#next').disabled = isToday; $('#past').hidden = isToday || tab !== 'day';
   $('#daynav').hidden = tab !== 'day';
   for (const t of $$('[data-content]')) setText(t, c[t.dataset.content]);
   setText($('#dhikr'), r.dhikr);
-  $$('#blessings textarea').forEach((t, i) => setText(t, r.blessings[i] || '')); $$('#sentences textarea').forEach((t, i) => setText(t, c.nameSentences[i] || ''));
-  $$('#points3 textarea').forEach((t, i) => setText(t, c.lecturePoints[i] || '')); setText($('#hadithact'), c.hadithAct);
+  $$('#blessings textarea').forEach((t, i) => setText(t, r.blessings[i] || ''));
+  for (const t of $$('[data-note]')) setText(t, c[VIDEO_NOTES[t.dataset.note][0]]); setText($('#hadithact'), c.hadithAct);
   for (const b of $$('[data-daily]')) b.ariaPressed = !!r[b.dataset.daily];
   for (const b of $$('[data-weekly]')) b.ariaPressed = !!c.doneOn[b.dataset.weekly];
-  renderTasks(); if (document.activeElement !== $('#lecttitle')) $('#lecttitle').value = c.lectureTitle;
-  $$('.video').forEach(renderVideo); renderCounters(); if (!cityOpen && !$('#cityq')?.value) renderCity(); renderPrayers();
+  renderTasks(); $$('.video').forEach(renderVideo); $$('.vtitle').forEach(renderTitle); renderCounters(); if (!cityOpen && !$('#cityq')?.value) renderCity(); renderPrayers();
   const p = dayPoints(r); $('#pts').textContent = p; $('#points span').textContent = isToday ? 'توتال نقاط اليوم' : 'توتال نقاط ذلك اليوم';
-  $('#points').hidden = tab !== 'day';
   if (tab === 'prog') { renderPeriod('week'); renderPeriod('month'); }
   if (tab === 'sum') renderSummary();
+  if (tab === 'quran') renderQuran();
 }
-function show(t) { tab = t; for (const n of ['day', 'prog', 'sum']) { $('#view-' + n).hidden = n !== t; $('#tab-' + n).ariaSelected = n === t; } if (t === 'prog') anchor.week = anchor.month = today; if (t === 'sum') sumAnchor = view; render(); scrollTo(0, 0); }
-$('#tab-day').onclick = () => show('day'); $('#tab-sum').onclick = () => show('sum'); $('#tab-prog').onclick = $('#points').onclick = () => show('prog');
+function show(t) { tab = t; for (const n of ['day', 'prog', 'sum', 'quran']) { $('#view-' + n).hidden = n !== t; $('#tab-' + n).ariaSelected = n === t; } if (t === 'prog') anchor.week = anchor.month = today; if (t === 'sum') sumAnchor = view; if (t === 'quran') $('#q-all').open = !S.quran.parts.length || bulk; render(); scrollTo(0, 0); }
+$('#tab-day').onclick = () => show('day'); $('#tab-sum').onclick = () => show('sum'); $('#tab-quran').onclick = () => show('quran'); $('#tab-prog').onclick = $('#points').onclick = () => show('prog');
 const go = k => { document.activeElement?.blur?.(); view = k; render(); };
 $('#prev').onclick = () => go(addDays(view, -1)); $('#next').onclick = () => { if (view < today) go(addDays(view, 1)); }; $('#back').onclick = () => go(today);
 
@@ -1318,11 +1637,11 @@ $('#receive').onclick = () => {
   const undo = copy(S);
   editContent(c => {
     if (o.hadith && isNewText(c.hadith, o.hadith)) newCycle(c, 'hadith');
-    if (o.lectureVideo && youtubeId(o.lectureVideo) !== youtubeId(c.lectureVideo)) newCycle(c, 'lecture');
-    if (o.nameVideo && youtubeId(o.nameVideo) !== youtubeId(c.nameVideo)) newCycle(c, 'name');
-    for (const k of SHARED) if (o[k] && (k !== 'lectureTitle' || o.lectureVideo)) c[k] = o[k];
+    for (const [kind, [, title, video]] of Object.entries(VIDEO_NOTES)) { if (!o[video]) o[title] = ''; else if (youtubeId(o[video]) !== youtubeId(c[video])) newCycle(c, kind); }
+    for (const k of SHARED) if (o[k]) c[k] = o[k];
   });
-  if (o.lectureVideo) { writeNote('lecture', () => {}); fillTitle(); }
+  if (o.lectureVideo) writeNote('lecture', () => {});
+  for (const kind in VIDEO_NOTES) if (o[VIDEO_NOTES[kind][2]]) { stampTitle(kind); fillTitle(kind); }
   if (o.dhikr) edit(r => { r.dhikr = o.dhikr; });
   save(true); $('#incoming').value = ''; dlg.close(); render(); toast('تم تحديث محتوى الأسبوع.', undo);
 };
@@ -1330,11 +1649,12 @@ $('#export').onclick = () => { flush(); download(new Blob([JSON.stringify(S)], {
 $('#import').onclick = () => $('#file').click();
 $('#file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try { const d = JSON.parse(await f.text()); if (d?.version !== 1 || typeof d.days !== 'object') throw 0; const undo = copy(S); S = fix(mergeData(S, fix(d))); save(true); dlg.close(); render(); toast('تم الاسترجاع والدمج.', undo); }
+  try { const d = JSON.parse(await f.text()); if (d?.version !== 1 || typeof d.days !== 'object') throw 0; const undo = copy(S); S = fix(mergeData(S, fix(d))); save(true); dlg.close(); fillTitles(); render(); toast('تم الاسترجاع والدمج.', undo); }
   catch { toast('هذا الملف ليس نسخة من وِرد.'); }
 };
 
-render(); navigator.storage?.persist?.();
+const fillTitles = () => { for (const kind in VIDEO_NOTES) fillTitle(kind); };
+fillTitles(); render(); navigator.storage?.persist?.();
 if (S.settings.name === null) $('#welcome').showModal();
 document.fonts?.ready.then(() => $$('textarea').forEach(grow));
 Promise.all(['400 20px Amiri', '700 20px Amiri', '400 20px "IBM Plex Sans Arabic"', '600 20px "IBM Plex Sans Arabic"'].map(f => document.fonts?.load(f, 'أب'))).then(() => { if (tab === 'sum') renderSummary(); }).catch(() => {});
