@@ -50,6 +50,8 @@ h1{font:400 38px/1.3 Amiri,serif}
 .daynav{display:flex;align-items:center;gap:4px;margin-inline:auto}
 .daynav b{font-weight:600;text-align:center}
 .day{border:0;background:none;color:inherit;padding-inline:4px;min-height:44px;align-content:center;display:grid;text-align:center;line-height:1.45;padding-block:4px 3px}
+#hijri{font-size:14px;color:var(--ink)}
+.salawat{font:700 26px/1.6 Amiri,serif;padding:0 10px}
 #hello{font-size:14px;color:var(--muted);max-width:min(240px,62vw);margin-inline:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon{border:0;background:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center}
 .icon:hover:not(:disabled){background:var(--seafoam)} .icon:disabled{opacity:.3;cursor:default}
@@ -352,7 +354,7 @@ body>footer{position:relative;height:150px;margin-top:-96px}
 .f1{width:150px;height:150px;right:7%;bottom:8px;transform:rotate(18deg)}.f2{width:104px;height:104px;left:9%;bottom:26px;transform:rotate(-30deg)}
 @media(max-width:1199px){.b1{right:47%}.b3{left:24%}}
 @media(max-width:820px){
-  header{height:clamp(226px,62vw,420px);background-image:var(--img-herom)}
+  header{height:clamp(250px,65vw,420px);background-image:var(--img-herom)}
   h1{font-size:44px}
   header .daynav{width:max-content;margin-inline:auto}
   .panel h2,.ph h2{font-size:24px}
@@ -390,7 +392,7 @@ body>footer{position:relative;height:150px;margin-top:-96px}
   </div>
   <div class="daynav" id="daynav">
     <button class="icon" id="prev" aria-label="اليوم السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="day" id="open-users" aria-haspopup="dialog"><span id="hello" hidden></span><b id="date"></b></button>
+    <button class="day" id="open-users" aria-haspopup="dialog"><span id="hello" hidden></span><b id="date"></b><span id="hijri"></span></button>
     <button class="icon" id="next" aria-label="اليوم التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </div>
   <button class="icon gear" id="open-settings" aria-label="الإعدادات والمشاركة"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
@@ -546,6 +548,8 @@ body>footer{position:relative;height:150px;margin-top:-96px}
     <label class="set">بداية اليوم الجديد <select id="s-start"></select></label>
     <label class="set">تُعتبر «في وقتها» حتى <select id="s-limit"></select></label>
     <label class="set">بداية الأسبوع <select id="s-week"><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الاثنين</option></select></label>
+    <label class="set">التاريخ الهجري <select id="s-hijri"><option value="-2">أنقصي يومين</option><option value="-1">أنقصي يومًا</option><option value="0">أم القرى</option><option value="1">زيدي يومًا</option><option value="2">زيدي يومين</option></select></label>
+    <p class="note" id="hnote"></p>
   </section>
   <section id="ptset"><h3>مواقيت الصلاة</h3>
     <p class="note" id="ptnote"></p>
@@ -598,6 +602,9 @@ function dayKey(now, startHour = 3) {
   if (d.getHours() < startHour) d.setDate(d.getDate() - 1);
   return fmtKey(d);
 }
+// التاريخ الهجري حسب تقويم أم القرى، من المتصفح نفسه وبدون إنترنت. adjust: فرق الأيام إذا اختلفت رؤية الهلال في البلد
+const HIJRI = new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
+const hijri = (k, adjust = 0) => HIJRI.resolvedOptions().calendar.startsWith('islamic') ? HIJRI.format(keyDate(addDays(k, +adjust || 0))) : '';
 function youtubeId(input) {
   let u;
   try { const s = input.trim(); u = new URL(/^https?:/i.test(s) ? s : 'https://' + s); } catch { return null; }
@@ -977,7 +984,7 @@ const CUR = 'wird-current', isUser = k => k === 'wird' || /^wird-u-[a-z0-9]+$/.t
 let KEY = 'wird'; try { const k = localStorage.getItem(CUR); if (isUser(k)) KEY = k; } catch {}
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const blank = () => ({ version: 1, settings: { dayStartHour: 3, onTimeLimit: 15, weekStart: 6, city: null, method: 'auto', asr: 'standard', offsets: {}, name: null, tasks: [] },   // name: null = لم يُسأل بعد، '' = اختار «لاحقًا»
+const blank = () => ({ version: 1, settings: { dayStartHour: 3, onTimeLimit: 15, weekStart: 6, hijriAdjust: 0, city: null, method: 'auto', asr: 'standard', offsets: {}, name: null, tasks: [] },   // name: null = لم يُسأل بعد، '' = اختار «لاحقًا»
   content: { dua: '', duaVideo: '', hadith: '', lectureVideo: '', lectureTitle: '', nameVideo: '', duaTitle: '', nameTitle: '', doneOn: {}, nameNote: null, lectureNote: null, duaNote: null /* null = لم يُنقل القديم بعد */, nameSentences: ['', '', ''], lecturePoints: ['', '', ''], hadithAct: '', cycle: {}, updatedAt: 0 },
   quran: { parts: [], since: null, plan: null } /* المحفوظ، ويوم أول إضافة، وقسمة الأسبوع */, days: {} });
 const fix = s => { const b = blank(); return { ...b, ...s, settings: { ...b.settings, ...s?.settings }, content: moveNotes({ ...b.content, ...s?.content }), quran: cleanQuran(s?.quran), days: s?.days || {} }; };
@@ -1042,12 +1049,14 @@ const byMins = n => n === 1 ? 'بدقيقة واحدة' : n === 2 ? 'بدقيق�
 const pts = n => n === 0 ? 'صفر نقطة' : plural(n, 'نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة');
 
 let toastTimer;
-function toast(msg, undo) {
+function toast(msg, undo, ms = undo ? 8000 : 4000) {
   const t = $('#toast'); t.replaceChildren(msg); t.hidden = false;
   if (undo) t.append(el('button', { textContent: 'تراجع', onclick: () => { S = undo; save(true); t.hidden = true; render(); } }));
   ($('dialog[open]') || document.body).append(t);
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, undo ? 8000 : 4000);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, ms);
 }
+// تظهر مع كل فتح للموقع، وعند الرجوع إليه بعد نصف ساعة فأكثر
+const salawat = () => toast(el('span', { className: 'salawat', textContent: 'صلّي على النبي ﷺ' }), null, 6000);
 
 /* ========== 4) بناء الأجزاء المتكررة ========== */
 const grow = t => { if (!CSS.supports('field-sizing', 'content')) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; } };
@@ -1546,7 +1555,7 @@ function render() {
   refreshPlan();
   const r = rec(view), c = S.content, isToday = view === today;
   $('#hello').textContent = `أهلًا ${S.settings.name} ▾`; $('#hello').hidden = !S.settings.name;
-  $('#date').textContent = fullDate.format(keyDate(view)); $('#next').disabled = isToday; $('#past').hidden = isToday || tab !== 'day';
+  $('#date').textContent = fullDate.format(keyDate(view)); $('#hijri').textContent = hijri(view, S.settings.hijriAdjust); $('#hnote').textContent = `اليوم: ${hijri(today, S.settings.hijriAdjust)}. إذا اختلف عن بلدك، عدّليه من هنا.`; $('#next').disabled = isToday; $('#past').hidden = isToday || tab !== 'day';
   $('#daynav').hidden = tab !== 'day';
   for (const t of $$('[data-content]')) setText(t, c[t.dataset.content]);
   setText($('#dhikr'), r.dhikr);
@@ -1576,7 +1585,8 @@ $('#copy-adhan').onclick = () => {
 /* بداية يوم جديد والصفحة مفتوحة */
 function tick() { const n = dayKey(Date.now(), S.settings.dayStartHour); if (n === today) return; const follow = view === today; if (follow) document.activeElement?.blur?.(); today = n; if (follow || view > today) view = today; anchor.week = anchor.month = today; render(); }
 setInterval(tick, 60000);
-document.addEventListener('visibilitychange', () => document.hidden ? flush() : tick());
+let leftAt = Date.now();
+document.addEventListener('visibilitychange', () => { if (document.hidden) { leftAt = Date.now(); flush(); return; } tick(); if (Date.now() - leftAt > 30 * 6e4 && !$('#welcome').open && $('#toast').hidden) salawat(); });
 addEventListener('resize', () => $$('textarea').forEach(grow));
 addEventListener('storage', e => { if (e.key === CUR) { flush(); location.reload(); return; } if (e.key === KEY && e.newValue) { try { S = fix(JSON.parse(e.newValue)); render(); } catch {} } });
 
@@ -1607,7 +1617,7 @@ $('#open-users').onclick = $('#set-users').onclick = openUsers;
 $('#close-users').onclick = () => $('#users').close(); $('#users').onclick = e => { if (e.target === $('#users')) $('#users').close(); };
 $('#add-user').onclick = () => switchUser('wird-u-' + Date.now().toString(36));
 $('#wskip').onclick = () => $('#welcome').close();
-$('#welcome').onclose = () => { if (adding && S.settings.name === null) { let k; try { k = sessionStorage.getItem('wird-back'); } catch {} switchUser(isUser(k) && k !== KEY ? k : 'wird'); return; } if (S.settings.name === null) setName(''); };   // «لاحقًا» أو زر الرجوع: لا يتكرر السؤال
+$('#welcome').onclose = () => { if (adding && S.settings.name === null) { let k; try { k = sessionStorage.getItem('wird-back'); } catch {} switchUser(isUser(k) && k !== KEY ? k : 'wird'); return; } if (S.settings.name === null) setName(''); salawat(); };   // «لاحقًا» أو زر الرجوع: لا يتكرر السؤال
 $('#s-name').onchange = e => { setName(e.target.value); e.target.value = S.settings.name; };
 const dlg = $('#settings');
 for (let h = 0; h <= 6; h++) $('#s-start').append(el('option', { value: h, textContent: h === 0 ? '12 منتصف الليل' : `${h} صباحًا` }));
@@ -1623,9 +1633,9 @@ function ptPreview() {
 }
 function ptChanged() { refreshToday(); save(true); ptPreview(); renderCity(); renderPrayers(); }
 $('#s-method').onchange = e => { S.settings.method = e.target.value; ptChanged(); }; $('#s-asr').onchange = e => { S.settings.asr = e.target.value; ptChanged(); };
-$('#open-settings').onclick = () => { ptPreview(); $('#s-name').value = S.settings.name || ''; $('#s-start').value = S.settings.dayStartHour; $('#s-limit').value = S.settings.onTimeLimit; $('#s-week').value = S.settings.weekStart; $('#rerr').hidden = true; dlg.showModal(); };
+$('#open-settings').onclick = () => { ptPreview(); $('#s-name').value = S.settings.name || ''; $('#s-start').value = S.settings.dayStartHour; $('#s-limit').value = S.settings.onTimeLimit; $('#s-week').value = S.settings.weekStart; $('#s-hijri').value = S.settings.hijriAdjust; $('#rerr').hidden = true; dlg.showModal(); };
 $('#close-settings').onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
-for (const [s, k] of [['#s-start', 'dayStartHour'], ['#s-limit', 'onTimeLimit'], ['#s-week', 'weekStart']]) $(s).onchange = e => { S.settings[k] = +e.target.value; save(true); tick(); render(); };
+for (const [s, k] of [['#s-start', 'dayStartHour'], ['#s-limit', 'onTimeLimit'], ['#s-week', 'weekStart'], ['#s-hijri', 'hijriAdjust']]) $(s).onchange = e => { S.settings[k] = +e.target.value; save(true); tick(); render(); };
 $('#share').onclick = async () => {
   const code = packContent(S.content, rec(view).dhikr);
   try { await navigator.clipboard.writeText(code); toast('تم النسخ. أرسليه لصاحبتك بالواتساب.'); }
@@ -1655,7 +1665,7 @@ $('#file').onchange = async e => {
 
 const fillTitles = () => { for (const kind in VIDEO_NOTES) fillTitle(kind); };
 fillTitles(); render(); navigator.storage?.persist?.();
-if (S.settings.name === null) $('#welcome').showModal();
+if (S.settings.name === null) $('#welcome').showModal(); else salawat();   // أول مرة: بعد مربع الاسم
 document.fonts?.ready.then(() => $$('textarea').forEach(grow));
 Promise.all(['400 20px Amiri', '700 20px Amiri', '400 20px "IBM Plex Sans Arabic"', '600 20px "IBM Plex Sans Arabic"'].map(f => document.fonts?.load(f, 'أب'))).then(() => { if (tab === 'sum') renderSummary(); }).catch(() => {});
 if (!HOSTED) toast('هذه نسخة للتجربة. ارفعي الموقع على رابط قبل بداية التسجيل.');
